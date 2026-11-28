@@ -112,7 +112,7 @@ export default function Place() {
               </select>
             </div>
 
-            <Link to="/login" className="btn-primary mt-4 w-full justify-center">Book this experience</Link>
+            <Link to="/checkout" className="btn-primary mt-4 w-full justify-center">Book this experience</Link>
             <p className="mt-3 text-center text-[11px] text-ink-muted">Free cancellation up to 48 hours before</p>
           </div>
         </aside>
