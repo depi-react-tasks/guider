@@ -47,18 +47,30 @@ export const api = {
 }
 
 // Login state for the demo.
-// We keep it in sessionStorage, not localStorage, on purpose: opening the site
-// always starts at the login page, while moving around inside one visit keeps
-// you logged in.
+// A brand-new visitor starts at login; once someone logs in or registers we
+// remember them so they go straight into the app next time.
+// We write to both localStorage and sessionStorage because some in-app
+// browsers (WhatsApp, Instagram) clear one of them between pages.
 function setItem(key, value) {
+  try {
+    localStorage.setItem(key, value)
+  } catch (e) {
+    /* storage can be blocked in private mode */
+  }
   try {
     sessionStorage.setItem(key, value)
   } catch (e) {
-    /* storage can be blocked in private mode */
+    /* ignore */
   }
 }
 
 function getItem(key) {
+  try {
+    const value = localStorage.getItem(key)
+    if (value) return value
+  } catch (e) {
+    /* ignore */
+  }
   try {
     return sessionStorage.getItem(key)
   } catch (e) {
@@ -67,6 +79,11 @@ function getItem(key) {
 }
 
 function removeItem(key) {
+  try {
+    localStorage.removeItem(key)
+  } catch (e) {
+    /* ignore */
+  }
   try {
     sessionStorage.removeItem(key)
   } catch (e) {
