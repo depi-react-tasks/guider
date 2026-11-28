@@ -81,6 +81,19 @@ Then `POST /api/chat` calls OpenAI instead of the script, and the chat page pick
 
 **What you need to create:** an account at https://platform.openai.com, then an API key at https://platform.openai.com/api-keys. Add credit to the account (a few dollars is plenty for a demo). Keep the key in `server/.env` and never commit it.
 
+## Hosted demo vs running locally
+
+**Hosted demo (GitHub Pages)**
+- Static files only, served from `docs/`. There is no server behind it.
+- Login and sign up are simulated: any email and password starts a demo session saved in the browser. Use dummy data, never a real password.
+- The chat answers from a written bilingual script in `src/lib/chatBrain.js`, not a live AI model.
+- Places, plans and bookings are built-in demo data.
+
+**Running locally with the backend**
+- `npm run server` starts the API on port 4000. The front end then uses it for accounts, places, bookings, saved places and chat.
+- For real AI answers, copy `server/.env.example` to `server/.env` and set `OPENAI_API_KEY`.
+- Do not put the key in the front end or the GitHub Pages build. Anything in the public build can be read by anyone, so the key would leak. Keep it only on a separately hosted backend (for example Render or Railway) and point the front end at it with `VITE_API_URL` when building.
+
 ## Build and deploy
 
 ```bash

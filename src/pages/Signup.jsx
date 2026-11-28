@@ -125,7 +125,7 @@ export default function Signup() {
               {busy ? 'Creating account…' : 'Create Account'} <span className="msym text-[18px]">arrow_forward</span>
             </button>
             <p className="text-center text-[11px] text-ink-muted">
-              Demo build: the account is created only when the backend is running locally.
+              Demo only: use dummy data and never type a real password. On the live site any email and password creates a demo session.
             </p>
           </form>
 

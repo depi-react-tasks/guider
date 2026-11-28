@@ -118,7 +118,7 @@ export default function Login() {
               {busy ? 'Signing in…' : 'Login'} <span className="msym text-[18px]">arrow_forward</span>
             </button>
             <p className="text-center text-[11px] text-ink-muted">
-              Demo build: on the live site any email and password opens the profile page.
+              Demo only: use dummy data and never type a real password. On the live site any email and password opens the app.
             </p>
           </form>
 
