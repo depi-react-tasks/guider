@@ -9,7 +9,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 border-b border-surface-muted2 bg-white/95 backdrop-blur">
       <div className="container-page flex h-[72px] items-center justify-between gap-4">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-2">
+        <Link to="/home" className="flex items-center gap-2">
           {/* the team's logo mark, cropped from their brand sheet */}
           <img src="img/logo-mark.png" alt="Guider logo" className="h-10 w-auto" />
           <span className="text-xl font-extrabold tracking-tight text-primary-ink">Guider</span>

@@ -55,7 +55,7 @@ export default function Footer() {
               <ul className="mt-4 space-y-2 text-sm text-white/70">
                 {col.links.map((item) => (
                   <li key={item}>
-                    <Link to="/" className="hover:text-white">
+                    <Link to="/home" className="hover:text-white">
                       {item}
                     </Link>
                   </li>

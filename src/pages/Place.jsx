@@ -13,7 +13,7 @@ export default function Place() {
 
       {/* breadcrumb */}
       <div className="container-page flex items-center gap-2 pt-5 text-xs text-ink-muted">
-        <Link to="/" className="hover:text-primary">Home</Link>
+        <Link to="/home" className="hover:text-primary">Home</Link>
         <span className="msym text-[14px]">chevron_right</span>
         <Link to="/explore" className="hover:text-primary">Explore Egypt</Link>
         <span className="msym text-[14px]">chevron_right</span>

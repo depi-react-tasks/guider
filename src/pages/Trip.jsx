@@ -36,7 +36,7 @@ export default function Trip() {
 
       <section className="container-page pt-8">
         <div className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
-          <Link to="/" className="hover:text-primary">Home</Link>
+          <Link to="/home" className="hover:text-primary">Home</Link>
           <span className="msym text-[14px]">chevron_right</span>
           <span>My Trips</span>
           <span className="msym text-[14px]">chevron_right</span>

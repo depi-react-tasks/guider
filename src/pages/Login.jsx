@@ -38,7 +38,7 @@ export default function Login() {
 
       {/* ---------- FORM ---------- */}
       <div className="flex flex-col justify-center px-6 py-10 md:px-16">
-        <Link to="/" className="mb-8 flex items-center gap-1 text-sm font-semibold text-ink-soft hover:text-primary">
+        <Link to="/home" className="mb-8 flex items-center gap-1 text-sm font-semibold text-ink-soft hover:text-primary">
           <span className="msym text-[18px]">arrow_back</span> Back to Home
         </Link>
 
@@ -127,9 +127,9 @@ export default function Login() {
           </div>
 
           <p className="mt-8 text-center text-sm text-ink-soft">
-            Don't have an account?{' '}
+            New here?{' '}
             <Link to="/signup" className="font-bold text-primary">
-              Sign Up
+              Create account
             </Link>
           </p>
         </div>

@@ -1,7 +1,7 @@
 // Static data for now. Later the backend will replace these arrays with API calls.
 
 export const navLinks = [
-  { label: 'Home', to: '/' },
+  { label: 'Home', to: '/home' },
   { label: 'Explore', to: '/explore' },
   { label: 'Hidden Gems', to: '/hidden-gems' },
   { label: 'AI Planner', to: '/planner' },

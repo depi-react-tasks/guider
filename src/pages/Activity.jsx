@@ -94,7 +94,7 @@ export default function Activity() {
 
       <section className="container-page pt-8">
         <div className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
-          <Link to="/" className="hover:text-primary">Home</Link>
+          <Link to="/home" className="hover:text-primary">Home</Link>
           <span className="msym text-[14px]">chevron_right</span>
           <Link to="/place/siwa-oasis" className="hover:text-primary">Fayoum</Link>
           <span className="msym text-[14px]">chevron_right</span>
