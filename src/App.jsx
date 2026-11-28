@@ -11,8 +11,12 @@ import Checkout from './pages/Checkout.jsx'
 import Booking from './pages/Booking.jsx'
 import Gps from './pages/Gps.jsx'
 import Pass from './pages/Pass.jsx'
+import Planner from './pages/Planner.jsx'
+import Plan from './pages/Plan.jsx'
+import Profile from './pages/Profile.jsx'
+import Contact from './pages/Contact.jsx'
 
-// Route table. More pages (Explore, Hidden Gems, Place, Trips, Checkout...) come next.
+// Route table: every page in the app.
 export default function App() {
   return (
     <Routes>
@@ -28,6 +32,10 @@ export default function App() {
       <Route path="/booking" element={<Booking />} />
       <Route path="/gps" element={<Gps />} />
       <Route path="/pass" element={<Pass />} />
+      <Route path="/planner" element={<Planner />} />
+      <Route path="/plan" element={<Plan />} />
+      <Route path="/profile" element={<Profile />} />
+      <Route path="/contact" element={<Contact />} />
     </Routes>
   )
 }

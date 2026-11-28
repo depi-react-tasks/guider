@@ -4,8 +4,8 @@ export const navLinks = [
   { label: 'Home', to: '/' },
   { label: 'Explore', to: '/explore' },
   { label: 'Hidden Gems', to: '/hidden-gems' },
-  { label: 'Trips', to: '/trips' },
-  { label: 'About', to: '/about' },
+  { label: 'AI Planner', to: '/planner' },
+  { label: 'Trips', to: '/trip' },
 ]
 
 export const categories = [

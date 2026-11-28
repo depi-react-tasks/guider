@@ -37,13 +37,13 @@ export default function Navbar() {
 
         {/* Right side */}
         <div className="flex items-center gap-2">
-          <button className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-surface-muted" aria-label="Search">
+          <button className="hidden h-9 w-9 items-center justify-center rounded-full hover:bg-surface-muted sm:flex" aria-label="Search">
             <span className="msym text-ink-soft">search</span>
           </button>
-          <Link to="/saved" className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-surface-muted" aria-label="Saved">
+          <Link to="/saved" className="hidden h-9 w-9 items-center justify-center rounded-full hover:bg-surface-muted sm:flex" aria-label="Saved">
             <span className="msym text-ink-soft">favorite</span>
           </Link>
-          <button className="relative flex h-9 w-9 items-center justify-center rounded-full hover:bg-surface-muted" aria-label="Notifications">
+          <button className="relative hidden h-9 w-9 items-center justify-center rounded-full hover:bg-surface-muted sm:flex" aria-label="Notifications">
             <span className="msym text-ink-soft">notifications</span>
             <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-gold" />
           </button>
@@ -51,7 +51,20 @@ export default function Navbar() {
             <span className="rounded-full bg-white px-2 py-0.5">EN</span>
             <span className="px-1">عربي</span>
           </div>
-          <Link to="/login" className="ml-1">
+          {/* auth buttons: always visible so anyone can find login / sign up */}
+          <Link
+            to="/login"
+            className="rounded-full px-3 py-2 text-sm font-semibold text-ink-soft hover:bg-surface-muted"
+          >
+            Log in
+          </Link>
+          <Link
+            to="/signup"
+            className="rounded-full bg-primary px-4 py-2 text-sm font-bold text-white transition hover:bg-primary-ink"
+          >
+            Sign up
+          </Link>
+          <Link to="/profile" className="ml-1 hidden sm:block">
             <img src="img/avatar.jpg" alt="Traveler Profile" className="h-9 w-9 rounded-full object-cover ring-2 ring-primary-container" />
           </Link>
         </div>
