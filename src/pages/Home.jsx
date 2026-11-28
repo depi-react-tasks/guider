@@ -6,6 +6,7 @@ import SearchBar from '../components/SearchBar.jsx'
 import SectionHeader from '../components/SectionHeader.jsx'
 import PlaceCard from '../components/PlaceCard.jsx'
 import { categories, destinations, hiddenGems, heroSlides, planSteps } from '../data/places.js'
+import { isLoggedIn } from '../lib/api.js'
 
 export default function Home() {
   // Simple carousel: change the hero photo every 6 seconds.
@@ -169,7 +170,10 @@ export default function Home() {
                 </label>
               </div>
 
-              <Link to="/login" className="btn-primary w-full justify-center bg-primary-container text-primary-ink hover:bg-white">
+              <Link
+                to={isLoggedIn() ? '/planner' : '/login'}
+                className="btn-primary w-full justify-center bg-primary-container text-primary-ink hover:bg-white"
+              >
                 <span className="msym text-[18px]">auto_awesome</span> Plan My Trip
               </Link>
             </div>

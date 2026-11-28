@@ -46,34 +46,77 @@ export const api = {
     request('/api/chat', { method: 'POST', body: JSON.stringify({ message, history }) }),
 }
 
-// Small helper used by the auth pages: keep the token and user in localStorage.
+// Small helpers used by the auth pages: keep the token and user in the
+// browser so a refresh or a direct link does not log anyone out.
+// We write to localStorage and sessionStorage, because some in-app browsers
+// (WhatsApp, Instagram) clear one of them between pages.
+function setItem(key, value) {
+  try {
+    localStorage.setItem(key, value)
+  } catch (e) {
+    /* storage can be blocked in private mode */
+  }
+  try {
+    sessionStorage.setItem(key, value)
+  } catch (e) {
+    /* ignore */
+  }
+}
+
+function getItem(key) {
+  try {
+    const value = localStorage.getItem(key)
+    if (value) return value
+  } catch (e) {
+    /* ignore */
+  }
+  try {
+    return sessionStorage.getItem(key)
+  } catch (e) {
+    return null
+  }
+}
+
+function removeItem(key) {
+  try {
+    localStorage.removeItem(key)
+  } catch (e) {
+    /* ignore */
+  }
+  try {
+    sessionStorage.removeItem(key)
+  } catch (e) {
+    /* ignore */
+  }
+}
+
 export function saveSession(data) {
   if (!data) return
-  localStorage.setItem('guider_token', data.token || '')
-  localStorage.setItem('guider_user', JSON.stringify(data.user || {}))
+  setItem('guider_token', data.token || '')
+  setItem('guider_user', JSON.stringify(data.user || {}))
 }
 
 // The live demo has no backend, so a click on Login still has to count as
 // logged in. This saves a small demo user and the navbar reacts to it.
 export function demoSession(name = 'Nour Mansour', email = 'demo@guider.eg') {
   const user = { id: 'usr_demo', name, email, demo: true }
-  localStorage.setItem('guider_token', 'demo-token')
-  localStorage.setItem('guider_user', JSON.stringify(user))
+  setItem('guider_token', 'demo-token')
+  setItem('guider_user', JSON.stringify(user))
   return user
 }
 
 export function isLoggedIn() {
-  return Boolean(localStorage.getItem('guider_token'))
+  return Boolean(getItem('guider_token'))
 }
 
 export function signOut() {
-  localStorage.removeItem('guider_token')
-  localStorage.removeItem('guider_user')
+  removeItem('guider_token')
+  removeItem('guider_user')
 }
 
 export function currentUser() {
   try {
-    return JSON.parse(localStorage.getItem('guider_user') || 'null')
+    return JSON.parse(getItem('guider_user') || 'null')
   } catch {
     return null
   }

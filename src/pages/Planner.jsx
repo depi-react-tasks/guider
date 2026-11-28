@@ -170,6 +170,7 @@ export default function Planner() {
               return (
                 <li key={s.id}>
                   <button
+                    type="button"
                     onClick={() => setStep(i)}
                     className={`flex w-full items-center gap-3 rounded-control px-2 py-2 text-left text-sm transition ${
                       active ? 'bg-primary/10 font-bold text-primary-ink' : 'text-ink-soft hover:bg-surface-muted'
@@ -208,6 +209,7 @@ export default function Planner() {
               return (
                 <button
                   key={o.value}
+                  type="button"
                   onClick={() => (current.multi ? toggleExtra(o.value) : choose(o.value))}
                   className={`flex items-start gap-3 rounded-card border p-4 text-left transition ${
                     isOn ? 'border-primary bg-primary/5 shadow-card' : 'border-surface-muted2 bg-white hover:border-primary/40'
@@ -236,13 +238,14 @@ export default function Planner() {
 
           <div className="mt-8 flex items-center justify-between">
             <button
+              type="button"
               onClick={() => setStep(Math.max(0, step - 1))}
               disabled={step === 0}
               className="btn-soft disabled:opacity-40"
             >
               <span className="msym text-[18px]">west</span> Back
             </button>
-            <button onClick={next} disabled={!canContinue} className="btn-primary disabled:opacity-40">
+            <button type="button" onClick={next} disabled={!canContinue} className="btn-primary disabled:opacity-40">
               {step === steps.length - 1 ? 'Build my plan' : 'Next question'}
               <span className="msym text-[18px]">{step === steps.length - 1 ? 'auto_awesome' : 'east'}</span>
             </button>

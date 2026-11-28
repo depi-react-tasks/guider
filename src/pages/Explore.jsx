@@ -5,7 +5,7 @@ import Footer from '../components/Footer.jsx'
 import PageHero from '../components/PageHero.jsx'
 import PlaceCard from '../components/PlaceCard.jsx'
 import { exploreCategories, explorePlaces, governorates, quickVibes } from '../data/places.js'
-import { api } from '../lib/api.js'
+import { api, isLoggedIn } from '../lib/api.js'
 
 export default function Explore() {
   // Filters are local state. The list comes from the API when the backend is
@@ -114,7 +114,10 @@ export default function Explore() {
               <p className="mt-2 text-sm text-white/80">
                 Want a custom 5-day itinerary based on your budget and travel dates?
               </p>
-              <Link to="/login" className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-primary-container">
+              <Link
+                to={isLoggedIn() ? '/planner' : '/login'}
+                className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-primary-container"
+              >
                 Generate Plan Free <span className="msym text-[16px]">arrow_forward</span>
               </Link>
             </div>
