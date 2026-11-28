@@ -1,9 +1,30 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import AuthHero from '../components/AuthHero.jsx'
+import { api, saveSession } from '../lib/api.js'
 
 export default function Signup() {
   const [role, setRole] = useState('traveler')
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  const navigate = useNavigate()
+
+  // Create the account on the backend. Without a backend (the live demo)
+  // we just open the profile page so the flow can still be clicked through.
+  async function handleSubmit(e) {
+    e.preventDefault()
+    setError('')
+    setBusy(true)
+    const result = await api.signup({ name, email, password })
+    setBusy(false)
+    if (result === null) return navigate('/profile')      // no server running
+    if (result.error) return setError(result.error)
+    saveSession(result)
+    navigate('/profile')
+  }
 
   return (
     <div className="grid min-h-screen bg-surface md:grid-cols-2">
@@ -51,20 +72,42 @@ export default function Signup() {
             </button>
           </div>
 
-          <form className="mt-6 space-y-4" onSubmit={(e) => e.preventDefault()}>
+          <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
             <label className="block">
               <span className="mb-1 block text-xs font-semibold text-ink-soft">Full Name</span>
-              <input type="text" placeholder="Mariam Soliman" className="input" />
+              <input
+                type="text"
+                placeholder="Mariam Soliman"
+                className="input"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+              />
             </label>
 
             <label className="block">
               <span className="mb-1 block text-xs font-semibold text-ink-soft">Email Address</span>
-              <input type="email" placeholder="you@example.com" className="input" />
+              <input
+                type="email"
+                placeholder="you@example.com"
+                className="input"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
             </label>
 
             <label className="block">
               <span className="mb-1 block text-xs font-semibold text-ink-soft">Password</span>
-              <input type="password" placeholder="••••••••" className="input" />
+              <input
+                type="password"
+                placeholder="••••••••"
+                className="input"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                minLength={8}
+                required
+              />
               <span className="mt-1 block text-xs text-ink-muted">At least 8 characters with a number or symbol</span>
             </label>
 
@@ -76,9 +119,14 @@ export default function Signup() {
               </span>
             </label>
 
-            <button className="btn-primary w-full justify-center">
-              Create Account <span className="msym text-[18px]">arrow_forward</span>
+            {error && <p className="rounded-control bg-error/10 px-3 py-2 text-xs font-semibold text-error">{error}</p>}
+
+            <button className="btn-primary w-full justify-center" disabled={busy}>
+              {busy ? 'Creating account…' : 'Create Account'} <span className="msym text-[18px]">arrow_forward</span>
             </button>
+            <p className="text-center text-[11px] text-ink-muted">
+              Demo build: the account is created only when the backend is running locally.
+            </p>
           </form>
 
           <div className="my-6 flex items-center gap-3 text-xs text-ink-muted">

@@ -15,6 +15,8 @@ import Planner from './pages/Planner.jsx'
 import Plan from './pages/Plan.jsx'
 import Profile from './pages/Profile.jsx'
 import Contact from './pages/Contact.jsx'
+import Chat from './pages/Chat.jsx'
+import Activity from './pages/Activity.jsx'
 
 // Route table: every page in the app.
 export default function App() {
@@ -36,6 +38,8 @@ export default function App() {
       <Route path="/plan" element={<Plan />} />
       <Route path="/profile" element={<Profile />} />
       <Route path="/contact" element={<Contact />} />
+      <Route path="/chat" element={<Chat />} />
+      <Route path="/activity" element={<Activity />} />
     </Routes>
   )
 }

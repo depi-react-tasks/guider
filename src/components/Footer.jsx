@@ -18,7 +18,7 @@ const columns = [
 // Footer with the newsletter box and the link columns from the design.
 export default function Footer() {
   return (
-    <footer className="mt-20 bg-[#083D41] text-white">
+    <footer className="mt-20 bg-[#0B4044] text-white">
       <div className="container-page py-14">
         {/* Newsletter */}
         <div className="flex flex-col gap-6 border-b border-white/10 pb-10 md:flex-row md:items-center md:justify-between">

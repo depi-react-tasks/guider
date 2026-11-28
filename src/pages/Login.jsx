@@ -1,9 +1,29 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import AuthHero from '../components/AuthHero.jsx'
+import { api, saveSession } from '../lib/api.js'
 
 export default function Login() {
   const [role, setRole] = useState('traveler')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  const navigate = useNavigate()
+
+  // Ask the backend to log in. On the live demo there is no backend, so we
+  // simply open the profile page instead (demo mode).
+  async function handleSubmit(e) {
+    e.preventDefault()
+    setError('')
+    setBusy(true)
+    const result = await api.login({ email, password })
+    setBusy(false)
+    if (result === null) return navigate('/profile')      // no server running
+    if (result.error) return setError(result.error)
+    saveSession(result)
+    navigate('/profile')
+  }
 
   return (
     <div className="grid min-h-screen bg-surface md:grid-cols-2">
@@ -53,15 +73,29 @@ export default function Login() {
             </button>
           </div>
 
-          <form className="mt-6 space-y-4" onSubmit={(e) => e.preventDefault()}>
+          <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
             <label className="block">
               <span className="mb-1 block text-xs font-semibold text-ink-soft">Email Address</span>
-              <input type="email" placeholder="you@example.com" className="input" />
+              <input
+                type="email"
+                placeholder="you@example.com"
+                className="input"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
             </label>
 
             <label className="block">
               <span className="mb-1 block text-xs font-semibold text-ink-soft">Password</span>
-              <input type="password" placeholder="••••••••" className="input" />
+              <input
+                type="password"
+                placeholder="••••••••"
+                className="input"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
             </label>
 
             <div className="flex items-center justify-between text-sm">
@@ -73,9 +107,14 @@ export default function Login() {
               </button>
             </div>
 
-            <button className="btn-primary w-full justify-center">
-              Login <span className="msym text-[18px]">arrow_forward</span>
+            {error && <p className="rounded-control bg-error/10 px-3 py-2 text-xs font-semibold text-error">{error}</p>}
+
+            <button className="btn-primary w-full justify-center" disabled={busy}>
+              {busy ? 'Signing in…' : 'Login'} <span className="msym text-[18px]">arrow_forward</span>
             </button>
+            <p className="text-center text-[11px] text-ink-muted">
+              Demo build: on the live site any email and password opens the profile page.
+            </p>
           </form>
 
           <div className="my-6 flex items-center gap-3 text-xs text-ink-muted">

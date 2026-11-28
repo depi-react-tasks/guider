@@ -1,18 +1,32 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar.jsx'
 import Footer from '../components/Footer.jsx'
 import PageHero from '../components/PageHero.jsx'
 import PlaceCard from '../components/PlaceCard.jsx'
 import { exploreCategories, explorePlaces, governorates, quickVibes } from '../data/places.js'
+import { api } from '../lib/api.js'
 
 export default function Explore() {
-  // Filters are local state for now; the backend will take over later.
+  // Filters are local state. The list comes from the API when the backend is
+  // running, otherwise from the built-in data so the demo always works.
   const [category, setCategory] = useState('All Categories')
   const [vibe, setVibe] = useState('All Vibes')
   const [query, setQuery] = useState('')
+  const [places, setPlaces] = useState(explorePlaces)
 
-  const results = explorePlaces.filter((place) => {
+  useEffect(() => {
+    let alive = true
+    api.places().then((data) => {
+      // only use the API list if it returned places with the fields we render
+      if (alive && data?.places?.length && data.places[0].city) setPlaces(data.places)
+    })
+    return () => {
+      alive = false
+    }
+  }, [])
+
+  const results = places.filter((place) => {
     const matchQuery = place.name.toLowerCase().includes(query.toLowerCase())
     const matchCategory = category === 'All Categories' || place.category === category
     return matchQuery && matchCategory

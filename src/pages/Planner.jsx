@@ -298,7 +298,10 @@ export default function Planner() {
           <div className="card p-5">
             <p className="text-sm font-bold text-primary-ink">Need a human?</p>
             <p className="mt-1 text-xs text-ink-soft">Our Cairo team answers in English and Arabic.</p>
-            <Link to="/contact" className="btn-outline mt-3 w-full justify-center">
+            <Link to="/chat" className="btn-primary mt-3 w-full justify-center">
+              <span className="msym text-[16px]">auto_awesome</span> Ask Guider AI
+            </Link>
+            <Link to="/contact" className="btn-outline mt-2 w-full justify-center">
               <span className="msym text-[16px]">support_agent</span> Ask an Egyptologist
             </Link>
           </div>
