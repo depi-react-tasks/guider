@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import AuthHero from '../components/AuthHero.jsx'
-import { api, saveSession } from '../lib/api.js'
+import { api, demoSession, saveSession } from '../lib/api.js'
 
 export default function Signup() {
   const [role, setRole] = useState('traveler')
@@ -20,10 +20,14 @@ export default function Signup() {
     setBusy(true)
     const result = await api.signup({ name, email, password })
     setBusy(false)
-    if (result === null) return navigate('/profile')      // no server running
+    if (result === null) {
+      // no backend running (the live demo): still treat the visitor as logged in
+      demoSession(name)
+      return navigate('/home')
+    }
     if (result.error) return setError(result.error)
     saveSession(result)
-    navigate('/profile')
+    navigate('/home')
   }
 
   return (
@@ -38,10 +42,6 @@ export default function Signup() {
       />
 
       <div className="flex flex-col justify-center px-6 py-10 md:px-16">
-        <Link to="/home" className="mb-8 flex items-center gap-1 text-sm font-semibold text-ink-soft hover:text-primary">
-          <span className="msym text-[18px]">arrow_back</span> Back to Home
-        </Link>
-
         <div className="mx-auto w-full max-w-md">
           <span className="eyebrow text-primary">Join Guider</span>
           <h1 className="mt-2 text-3xl font-extrabold text-primary-ink">Create Your Account</h1>

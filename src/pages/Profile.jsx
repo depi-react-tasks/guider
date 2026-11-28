@@ -1,6 +1,7 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import Navbar from '../components/Navbar.jsx'
 import Footer from '../components/Footer.jsx'
+import { signOut } from '../lib/api.js'
 
 // Traveler profile. Demo user for now; the backend will load the real one after login.
 const user = {
@@ -35,6 +36,14 @@ const user = {
 }
 
 export default function Profile() {
+  const navigate = useNavigate()
+
+  // Clear the login flag and go back to the login page.
+  function handleSignOut() {
+    signOut()
+    navigate('/login')
+  }
+
   return (
     <div className="min-h-screen bg-surface">
       <Navbar />
@@ -152,7 +161,11 @@ export default function Profile() {
               <li className="flex items-center justify-between"><span>Payment methods</span><span className="msym text-[16px]">chevron_right</span></li>
               <li className="flex items-center justify-between"><span>Language & currency</span><span className="text-xs text-ink-muted">EN · EGP</span></li>
               <li className="flex items-center justify-between"><span>Notifications</span><span className="msym text-[16px]">chevron_right</span></li>
-              <li className="flex items-center justify-between"><span>Sign out</span><span className="msym text-[16px]">logout</span></li>
+              <li>
+                <button onClick={handleSignOut} className="flex w-full items-center justify-between hover:text-primary">
+                  <span>Sign out</span><span className="msym text-[16px]">logout</span>
+                </button>
+              </li>
             </ul>
           </div>
         </aside>

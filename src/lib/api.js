@@ -53,6 +53,24 @@ export function saveSession(data) {
   localStorage.setItem('guider_user', JSON.stringify(data.user || {}))
 }
 
+// The live demo has no backend, so a click on Login still has to count as
+// logged in. This saves a small demo user and the navbar reacts to it.
+export function demoSession(name = 'Nour Mansour', email = 'demo@guider.eg') {
+  const user = { id: 'usr_demo', name, email, demo: true }
+  localStorage.setItem('guider_token', 'demo-token')
+  localStorage.setItem('guider_user', JSON.stringify(user))
+  return user
+}
+
+export function isLoggedIn() {
+  return Boolean(localStorage.getItem('guider_token'))
+}
+
+export function signOut() {
+  localStorage.removeItem('guider_token')
+  localStorage.removeItem('guider_user')
+}
+
 export function currentUser() {
   try {
     return JSON.parse(localStorage.getItem('guider_user') || 'null')

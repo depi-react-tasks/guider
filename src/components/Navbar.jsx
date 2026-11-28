@@ -1,9 +1,12 @@
 import { Link, useLocation } from 'react-router-dom'
 import { navLinks } from '../data/places.js'
+import { isLoggedIn } from '../lib/api.js'
 
 // Top navigation bar, shared by every page.
 export default function Navbar() {
   const { pathname } = useLocation()
+  // Simple client-side login flag: set on login / sign up, cleared on sign out.
+  const loggedIn = isLoggedIn()
 
   return (
     <header className="sticky top-0 z-40 border-b border-surface-muted2 bg-white/95 backdrop-blur">
@@ -51,22 +54,32 @@ export default function Navbar() {
             <span className="rounded-full bg-white px-2 py-0.5">EN</span>
             <span className="px-1">عربي</span>
           </div>
-          {/* auth buttons: always visible so anyone can find login / sign up */}
-          <Link
-            to="/login"
-            className="rounded-full px-3 py-2 text-sm font-semibold text-ink-soft hover:bg-surface-muted"
-          >
-            Log in
-          </Link>
-          <Link
-            to="/signup"
-            className="rounded-full bg-primary px-4 py-2 text-sm font-bold text-white transition hover:bg-primary-ink"
-          >
-            Sign up
-          </Link>
-          <Link to="/profile" className="ml-1 hidden sm:block">
-            <img src="img/avatar.jpg" alt="Traveler Profile" className="h-9 w-9 rounded-full object-cover ring-2 ring-primary-container" />
-          </Link>
+          {loggedIn ? (
+            /* logged in: just the profile avatar */
+            <Link to="/profile" className="ml-1">
+              <img
+                src="img/avatar.jpg"
+                alt="Your profile"
+                className="h-9 w-9 rounded-full object-cover ring-2 ring-primary-container"
+              />
+            </Link>
+          ) : (
+            /* logged out: log in and sign up live here */
+            <>
+              <Link
+                to="/login"
+                className="rounded-full px-3 py-2 text-sm font-semibold text-ink-soft hover:bg-surface-muted"
+              >
+                Log in
+              </Link>
+              <Link
+                to="/signup"
+                className="rounded-full bg-primary px-4 py-2 text-sm font-bold text-white transition hover:bg-primary-ink"
+              >
+                Sign up
+              </Link>
+            </>
+          )}
         </div>
       </div>
     </header>
