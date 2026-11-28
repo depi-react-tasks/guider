@@ -54,9 +54,9 @@ export default function Plan() {
       </section>
 
       <section className="container-page grid gap-6 py-8 lg:grid-cols-[1fr_320px]">
-        <div>
+        <div className="min-w-0">
           {/* Day tabs */}
-          <div className="flex gap-2 overflow-x-auto pb-2">
+          <div className="flex w-full gap-2 overflow-x-auto pb-2">
             {planDays.map((d) => (
               <button
                 key={d.day}
