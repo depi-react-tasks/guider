@@ -26,7 +26,7 @@ export const destinations = [
     rating: 4.8,
     reviews: '24k',
     price: 'From $12',
-    image: '/img/place-giza.jpg',
+    image: 'img/place-giza.jpg',
     badge: 'Top Rated',
   },
   {
@@ -36,7 +36,7 @@ export const destinations = [
     rating: 4.7,
     reviews: '12k',
     price: 'Free entry',
-    image: '/img/place-islamic-cairo.jpg',
+    image: 'img/place-islamic-cairo.jpg',
   },
   {
     id: 'marsa-alam',
@@ -45,7 +45,7 @@ export const destinations = [
     rating: 4.8,
     reviews: '8k',
     price: 'From $35',
-    image: '/img/place-marsa-alam.jpg',
+    image: 'img/place-marsa-alam.jpg',
   },
   {
     id: 'khan-el-khalili',
@@ -54,7 +54,7 @@ export const destinations = [
     rating: 4.6,
     reviews: '7k',
     price: 'Free entry',
-    image: '/img/place-khan.jpg',
+    image: 'img/place-khan.jpg',
   },
 ]
 
@@ -65,7 +65,7 @@ export const hiddenGems = [
     city: 'Matrouh',
     rating: 4.9,
     price: 'From $60',
-    image: '/img/gem-siwa.jpg',
+    image: 'img/gem-siwa.jpg',
     badge: 'Hidden Gem',
   },
   {
@@ -74,7 +74,7 @@ export const hiddenGems = [
     city: 'South Sinai',
     rating: 4.7,
     price: 'From $25',
-    image: '/img/gem-dahab.jpg',
+    image: 'img/gem-dahab.jpg',
     badge: 'Hidden Gem',
   },
   {
@@ -83,7 +83,7 @@ export const hiddenGems = [
     city: 'Aswan',
     rating: 4.8,
     price: 'From $18',
-    image: '/img/gem-nubian.jpg',
+    image: 'img/gem-nubian.jpg',
     badge: 'Hidden Gem',
   },
   {
@@ -92,17 +92,17 @@ export const hiddenGems = [
     city: 'Fayoum',
     rating: 4.6,
     price: 'From $20',
-    image: '/img/gem-fayoum.jpg',
+    image: 'img/gem-fayoum.jpg',
     badge: 'Hidden Gem',
   },
 ]
 
 // Hero slides used by the home page carousel
 export const heroSlides = [
-  { image: '/img/hero-nile.jpg', place: 'Golden Hour at Giza & the Nile' },
-  { image: '/img/hero-siwa.jpg', place: 'Siwa Oasis Salt Lakes' },
-  { image: '/img/hero-nubian.jpg', place: 'Nubian Village, Aswan' },
-  { image: '/img/hero-cairo.jpg', place: 'Historic Islamic Cairo' },
+  { image: 'img/hero-nile.jpg', place: 'Golden Hour at Giza & the Nile' },
+  { image: 'img/hero-siwa.jpg', place: 'Siwa Oasis Salt Lakes' },
+  { image: 'img/hero-nubian.jpg', place: 'Nubian Village, Aswan' },
+  { image: 'img/hero-cairo.jpg', place: 'Historic Islamic Cairo' },
 ]
 
 export const planSteps = [
@@ -146,7 +146,7 @@ export const explorePlaces = [
     rating: 4.8,
     reviews: '12k',
     price: '$10 Entry',
-    image: '/img/place-marsa-alam.jpg',
+    image: 'img/place-marsa-alam.jpg',
     badge: 'Cultural Landmark',
   },
   {
@@ -157,7 +157,7 @@ export const explorePlaces = [
     rating: 4.9,
     reviews: '8k',
     price: 'From $35',
-    image: '/img/gem-siwa.jpg',
+    image: 'img/gem-siwa.jpg',
     badge: 'Hidden Gem',
   },
   {
@@ -168,7 +168,7 @@ export const explorePlaces = [
     rating: 4.7,
     reviews: '7k',
     price: 'Free / Dive $15',
-    image: '/img/gem-dahab.jpg',
+    image: 'img/gem-dahab.jpg',
     badge: 'Hidden Gem',
   },
   {
@@ -179,7 +179,7 @@ export const explorePlaces = [
     rating: 4.8,
     reviews: '24k',
     price: 'From $15',
-    image: '/img/place-giza.jpg',
+    image: 'img/place-giza.jpg',
     badge: 'Top Rated',
   },
   {
@@ -190,7 +190,7 @@ export const explorePlaces = [
     rating: 4.7,
     reviews: '12k',
     price: 'Free entry',
-    image: '/img/place-islamic-cairo.jpg',
+    image: 'img/place-islamic-cairo.jpg',
   },
   {
     id: 'khan-el-khalili',
@@ -200,7 +200,7 @@ export const explorePlaces = [
     rating: 4.6,
     reviews: '7k',
     price: 'Free entry',
-    image: '/img/place-khan.jpg',
+    image: 'img/place-khan.jpg',
   },
 ]
 
@@ -215,7 +215,7 @@ export const gems = [
     reviews: '1.2k',
     price: 'From $6 / 180 EGP',
     action: 'Book Historian',
-    image: '/img/place-islamic-cairo.jpg',
+    image: 'img/place-islamic-cairo.jpg',
     description:
       'Hidden twin Mamluk-Ottoman houses next to Ibn Tulun mosque, with secret passageways and preserved mashrabiya courtyards.',
   },
@@ -229,7 +229,7 @@ export const gems = [
     reviews: '940',
     price: 'From $22 / day',
     action: 'Pottery Workshop',
-    image: '/img/gem-fayoum.jpg',
+    image: 'img/gem-fayoum.jpg',
     description:
       'Eco-friendly mud-brick sanctuary founded by Evelyne Porret, known for handmade clay pottery studios and Lake Qarun birdwatching.',
   },
@@ -243,7 +243,7 @@ export const gems = [
     reviews: '680',
     price: 'From $35 / exp',
     action: 'Bedouin Guide',
-    image: '/img/place-marsa-alam.jpg',
+    image: 'img/place-marsa-alam.jpg',
     description:
       'Untouched marine park with shallow mangrove deltas, endangered sea turtles and authentic Ababda nomadic hospitality.',
   },
@@ -257,7 +257,7 @@ export const gems = [
     reviews: '1.5k',
     price: 'From $75 / night',
     action: 'Desert Camp',
-    image: '/img/hero-siwa.jpg',
+    image: 'img/hero-siwa.jpg',
     description:
       'Sleep under the Milky Way surrounded by giant chalk mushroom sculptures carved by Saharan winds over millions of years.',
   },
@@ -273,7 +273,7 @@ export const savedPlaces = [
     reviews: '24k',
     price: '$15',
     note: 'Half Day Exploration',
-    image: '/img/place-giza.jpg',
+    image: 'img/place-giza.jpg',
   },
   {
     id: 'marsa-alam',
@@ -284,7 +284,7 @@ export const savedPlaces = [
     reviews: '8k',
     price: '$45/day',
     note: 'Best in Oct–Apr',
-    image: '/img/place-marsa-alam.jpg',
+    image: 'img/place-marsa-alam.jpg',
   },
   {
     id: 'khan-el-khalili',
@@ -295,7 +295,7 @@ export const savedPlaces = [
     reviews: '7k',
     price: 'Free Entry',
     note: 'Local Guide Available',
-    image: '/img/place-khan.jpg',
+    image: 'img/place-khan.jpg',
   },
   {
     id: 'siwa-oasis',
@@ -306,7 +306,7 @@ export const savedPlaces = [
     reviews: '8k',
     price: '$35/day',
     note: 'Eco-Lodge Ready',
-    image: '/img/gem-siwa.jpg',
+    image: 'img/gem-siwa.jpg',
   },
 ]
 
@@ -319,8 +319,8 @@ export const placeDetails = {
     reviews: '8k',
     weather: '29°C · Best Oct – Apr',
     price: 'From $35',
-    image: '/img/gem-siwa.jpg',
-    gallery: ['/img/gem-siwa.jpg', '/img/hero-siwa.jpg', '/img/gem-fayoum.jpg'],
+    image: 'img/gem-siwa.jpg',
+    gallery: ['img/gem-siwa.jpg', 'img/hero-siwa.jpg', 'img/gem-fayoum.jpg'],
     intro:
       'A tranquil desert sanctuary famous for hypersaline turquoise pools, palm groves and the old mud-brick town of Shali. Days here are slow, and the water is warm enough to float in.',
     highlights: [
@@ -330,8 +330,8 @@ export const placeDetails = {
       { icon: 'nights_stay', title: 'Desert Camp', text: 'Sunset over the Great Sand Sea, then a night sky with no light pollution.' },
     ],
     guides: [
-      { name: 'Salma Mansour', role: 'Pottery master & village host', rating: 4.9, image: '/img/testimonial-sarah.jpg' },
-      { name: 'Osama Ramadan', role: 'Desert guide, 12 years', rating: 4.8, image: '/img/avatar.jpg' },
+      { name: 'Salma Mansour', role: 'Pottery master & village host', rating: 4.9, image: 'img/testimonial-sarah.jpg' },
+      { name: 'Osama Ramadan', role: 'Desert guide, 12 years', rating: 4.8, image: 'img/avatar.jpg' },
     ],
   },
 }

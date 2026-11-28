@@ -2,13 +2,13 @@
 export default function AuthHero({ city, temperature, mood, tip, tipPlace, tipPrice }) {
   return (
     <div className="relative hidden h-full min-h-screen overflow-hidden bg-deep md:block">
-      <img src="/img/auth-pyramids.jpg" alt="Egypt travel" className="absolute inset-0 h-full w-full object-cover" />
+      <img src="img/auth-pyramids.jpg" alt="Egypt travel" className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-gradient-to-t from-deep/90 via-deep/50 to-deep/20" />
 
       <div className="absolute inset-0 flex flex-col justify-between p-6 text-white">
         <div className="flex items-center gap-2">
           <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white">
-            <img src="/img/logo-mark.png" alt="Guider logo" className="h-7 w-auto" />
+            <img src="img/logo-mark.png" alt="Guider logo" className="h-7 w-auto" />
           </span>
           <span className="text-xl font-extrabold">Guider</span>
         </div>

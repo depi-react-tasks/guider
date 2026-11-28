@@ -42,7 +42,7 @@ export default function Footer() {
 
         <div className="grid gap-10 py-10 md:grid-cols-4">
           <div>
-            <img src="/img/logo-lockup-white.png" alt="Guider" className="h-16 w-auto" />
+            <img src="img/logo-lockup-white.png" alt="Guider" className="h-16 w-auto" />
             <p className="mt-4 text-sm leading-relaxed text-white/70">
               Discover Beyond the Known. Empowering sustainable exploration and smart itineraries across Egypt's
               iconic treasures and community gems.

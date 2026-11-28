@@ -211,7 +211,7 @@ export default function Home() {
             camp was completely unforgettable!"
           </p>
           <div className="mt-6 flex items-center gap-3">
-            <img src="/img/testimonial-sarah.jpg" alt="Sarah Ahmed" className="h-11 w-11 rounded-full object-cover" />
+            <img src="img/testimonial-sarah.jpg" alt="Sarah Ahmed" className="h-11 w-11 rounded-full object-cover" />
             <div>
               <p className="text-sm font-bold text-primary-ink">Sarah Ahmed</p>
               <p className="text-xs text-ink-muted">Traveled to Siwa &amp; Dahab</p>

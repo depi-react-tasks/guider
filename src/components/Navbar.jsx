@@ -11,7 +11,7 @@ export default function Navbar() {
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2">
           {/* the team's logo mark, cropped from their brand sheet */}
-          <img src="/img/logo-mark.png" alt="Guider logo" className="h-10 w-auto" />
+          <img src="img/logo-mark.png" alt="Guider logo" className="h-10 w-auto" />
           <span className="text-xl font-extrabold tracking-tight text-primary-ink">Guider</span>
         </Link>
 
@@ -52,7 +52,7 @@ export default function Navbar() {
             <span className="px-1">عربي</span>
           </div>
           <Link to="/login" className="ml-1">
-            <img src="/img/avatar.jpg" alt="Traveler Profile" className="h-9 w-9 rounded-full object-cover ring-2 ring-primary-container" />
+            <img src="img/avatar.jpg" alt="Traveler Profile" className="h-9 w-9 rounded-full object-cover ring-2 ring-primary-container" />
           </Link>
         </div>
       </div>
