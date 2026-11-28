@@ -40,9 +40,9 @@ export default function Navbar() {
           <button className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-surface-muted" aria-label="Search">
             <span className="msym text-ink-soft">search</span>
           </button>
-          <button className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-surface-muted" aria-label="Saved">
+          <Link to="/saved" className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-surface-muted" aria-label="Saved">
             <span className="msym text-ink-soft">favorite</span>
-          </button>
+          </Link>
           <button className="relative flex h-9 w-9 items-center justify-center rounded-full hover:bg-surface-muted" aria-label="Notifications">
             <span className="msym text-ink-soft">notifications</span>
             <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-gold" />
