@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { BUILD } from '../lib/version.js'
 
 const columns = [
   {
@@ -66,6 +67,7 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/50 md:flex-row md:items-center md:justify-between">
+          <span className="order-last text-white/35 md:order-none">Build {BUILD}</span>
           <p>© 2026 Guider. All rights reserved. Built for modern travelers in Egypt.</p>
           <p>Official Smart Tourism Partner</p>
         </div>

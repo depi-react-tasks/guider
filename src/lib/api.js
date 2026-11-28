@@ -46,30 +46,19 @@ export const api = {
     request('/api/chat', { method: 'POST', body: JSON.stringify({ message, history }) }),
 }
 
-// Small helpers used by the auth pages: keep the token and user in the
-// browser so a refresh or a direct link does not log anyone out.
-// We write to localStorage and sessionStorage, because some in-app browsers
-// (WhatsApp, Instagram) clear one of them between pages.
+// Login state for the demo.
+// We keep it in sessionStorage, not localStorage, on purpose: opening the site
+// always starts at the login page, while moving around inside one visit keeps
+// you logged in.
 function setItem(key, value) {
-  try {
-    localStorage.setItem(key, value)
-  } catch (e) {
-    /* storage can be blocked in private mode */
-  }
   try {
     sessionStorage.setItem(key, value)
   } catch (e) {
-    /* ignore */
+    /* storage can be blocked in private mode */
   }
 }
 
 function getItem(key) {
-  try {
-    const value = localStorage.getItem(key)
-    if (value) return value
-  } catch (e) {
-    /* ignore */
-  }
   try {
     return sessionStorage.getItem(key)
   } catch (e) {
@@ -78,11 +67,6 @@ function getItem(key) {
 }
 
 function removeItem(key) {
-  try {
-    localStorage.removeItem(key)
-  } catch (e) {
-    /* ignore */
-  }
   try {
     sessionStorage.removeItem(key)
   } catch (e) {

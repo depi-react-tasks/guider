@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import AuthHero from '../components/AuthHero.jsx'
-import { api, demoSession, isLoggedIn, saveSession } from '../lib/api.js'
+import { api, demoSession, saveSession } from '../lib/api.js'
 
 export default function Login() {
   const [role, setRole] = useState('traveler')
@@ -10,11 +10,6 @@ export default function Login() {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const navigate = useNavigate()
-
-  // Already logged in? Then this page is not for you: go to the app.
-  useEffect(() => {
-    if (isLoggedIn()) navigate('/home', { replace: true })
-  }, [navigate])
 
   // Ask the backend to log in. On the live demo there is no backend, so we
   // simply open the profile page instead (demo mode).
