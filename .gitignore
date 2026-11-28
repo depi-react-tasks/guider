@@ -1,6 +1,5 @@
 node_modules
 dist
-docs
 server/data/db.json
 server/.env
 .DS_Store
