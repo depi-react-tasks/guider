@@ -1,0 +1,264 @@
+Guider Chatbot v2 - test results
+Run on: 2026-12-04 02:41 (EET)
+Node: v22.23.5
+
+Sections 1 to 4 and 5 need no key: the server tests use test/fake-model.js,
+which answers in the same shape as the AI. Section 6 is the one real run with
+the real key and the real model.
+
+==============================================================
+1. Offline bot, 40 questions and a complaint  (node test.js)
+==============================================================
+en | hello => Welcome to Guider. I am the Guider virtual assistant. I can help you w
+en | What is Guider? => Guider is a tourism platform for Egypt. You can explore places and hid
+en | How can I book a tour? => To book: open the place or activity page, choose the date and number o
+en | my payment failed and money was deducted => We are sorry for the inconvenience. If the payment failed, please wait
+en | how do I cancel and get a refund => You can cancel a booking from the Trip page. Cancellations made at lea
+en | I forgot my password => To create an account, choose "Create account" on the login page and en
+en | Is Egypt safe for tourists? => Egypt welcomes millions of visitors every year, and the main tourist a
+en | best time to visit Egypt => October to April is comfortable everywhere in Egypt. December and Janu
+en | Do I need a visa? => Most visitors need a visa to enter Egypt. You can get an e-visa online
+en | how much does a trip cost => Estimated daily budget per person (sample): about 2,500 EGP for a simp
+en | how to get from Cairo to Luxor => Between cities you can use domestic flights (Cairo to Luxor, Aswan, Sh
+en | what should I wear => Egyptians are welcoming and friendly. Light, modest clothing is recomm
+en | is there halal food => Almost all restaurants in Egypt serve halal food, and mosques are avai
+en | tell me about Luxor => Luxor is best over two days. Day one: Karnak and Luxor Temple on the e
+en | suggest other places near Aswan => Aswan is calm and beautiful. Do not miss Philae Temple, a felucca ride
+en | where should I go besides the pyramids => Cairo and Giza are the best start for a first visit. We recommend two 
+en | I want to talk to someone => You can reach the Guider support team through: - Email: support@guider
+en | emergency => In an emergency please call the official numbers: Tourist Police 126, 
+en | I lost my passport => In an emergency please call the official numbers: Tourist Police 126, 
+en | banana smoothie recipe => I am sorry, I could not find an answer to your question. You can ask m
+en | Siwa => Siwa is a quiet desert oasis. Two nights are enough for the salt lakes
+ar | مرحبا => مرحباً بكم في جايدر. أنا المساعد الافتراضي لمنصة جايدر. يمكنني مساعدتك
+ar | ما هي منصة جايدر؟ => جايدر منصة سياحية لمصر. يمكنكم استكشاف الأماكن والجواهر المخفية، وتخطي
+ar | كيف أحجز رحلة؟ => للحجز: افتحوا صفحة المكان أو النشاط، واختاروا التاريخ وعدد الأشخاص، ثم
+ar | فشلت عملية الدفع => نعتذر عن هذا الإزعاج. إذا فشلت عملية الدفع يرجى الانتظار بضع دقائق وإع
+ar | عايز ألغي الحجز => يمكنكم إلغاء الحجز من صفحة الرحلة. الإلغاء قبل موعد النشاط بـ 48 ساعة 
+ar | نسيت كلمة المرور => لإنشاء حساب اختاروا "إنشاء حساب" من صفحة تسجيل الدخول وأدخلوا الاسم وا
+ar | هل مصر آمنة؟ => تستقبل مصر ملايين الزوار كل عام، والمناطق السياحية الرئيسية بها شرطة س
+ar | أفضل وقت للزيارة => من أكتوبر إلى أبريل الطقس معتدل في كل أنحاء مصر. ديسمبر ويناير باردان 
+ar | محتاج تأشيرة؟ => يحتاج معظم الزوار إلى تأشيرة لدخول مصر. يمكن الحصول على التأشيرة الإلك
+ar | كام تكلفة الرحلة => الميزانية اليومية التقريبية للفرد (تجريبية): حوالي 2500 جنيه لرحلة بسي
+ar | ازاي أروح الأقصر من القاهرة => بين المدن يمكنكم استخدام الرحلات الداخلية (من القاهرة إلى الأقصر وأسوا
+ar | ماذا ألبس => الشعب المصري مضياف وودود. يُنصح بارتداء ملابس خفيفة ومحتشمة خاصة في ال
+ar | فين الأكل الحلال => تقدم أغلب المطاعم في مصر طعاماً حلالاً، والمساجد متوفرة في كل مدينة وق
+ar | معلومات عن أسوان => أسوان مدينة هادئة وجميلة. لا تفوت معبد فيلة ورحلة الفلوكة في النيل عند
+ar | اقترح أماكن أخرى قريبة من القاهرة => القاهرة والجيزة هما أفضل بداية للزيارة الأولى. ننصح بيومين كاملين: الأ
+ar | اكلم حد من الدعم => يمكنكم التواصل مع فريق دعم جايدر عبر: - البريد الإلكتروني: support@gui
+ar | طوارئ => في حالات الطوارئ يرجى الاتصال بالأرقام الرسمية: شرطة السياحة 126، الشر
+ar | وصفة كيك => عذراً، لم أتمكن من إيجاد إجابة لسؤالكم. يمكنكم سؤالي عن المنصة أو مدين
+C> I want to file a complaint => We are sorry to hear that. I will help you submit a complaint. Please enter your full name
+C> Ahmed Ali => Thank you. Please enter your email address so our team can reply to you.
+C> not an email => This email address does not look correct. Please enter a valid email, for example name@exa
+C> ahmed@test.com => Please describe your complaint, including the booking reference if you have one.
+C> The guide did not show up, booking GDR-123 => Your complaint has been received. Reference number: GDR-C-6232. Our team will contact you 
+C> شكوى => نأسف لسماع ذلك. سأساعدكم في تقديم الشكوى. يرجى كتابة اسمكم الكامل. (اك
+C> مريم محمد => شكراً لكم. يرجى كتابة بريدكم الإلكتروني ليتمكن فريقنا من الرد عليكم.
+C> m@test.com => يرجى وصف الشكوى، مع ذكر رقم الحجز إن وجد.
+C> الحجز اتلغى => تم استلام شكواكم. الرقم المرجعي: GDR-C-5716. سيتواصل معكم فريقنا على m
+
+==============================================================
+2. Offline bot, 72 colloquial phrases  (node test2.js)
+==============================================================
+OK   ar | ايه أحسن أماكن مختلفه ممكن أزورها في مصر -> suggest
+OK   ar | فين أحسن مكان اروحه في مصر -> suggest
+OK   ar | ترشحلي مكان حلو -> suggest
+OK   ar | رشحلي اماكن حلوه -> suggest
+OK   ar | ايه اجمل الاماكن السياحيه -> suggest
+OK   ar | عايز اشوف حاجه مختلفه -> suggest
+OK   ar | ايه اشهر اماكن في مصر -> suggest
+OK   ar | اقترح عليا اماكن للزياره -> suggest
+OK   ar | انا رايح مصر اروح فين -> suggest
+OK   ar | ايه الاماكن اللي تستاهل الزياره -> suggest
+OK   ar | اماكن مش معروفه -> suggest
+OK   ar | عايزه حاجه حلوه ازورها -> suggest
+OK   ar | ايه افضل الاماكن السياحيه في مصر؟ -> suggest
+OK   en | what are the best places to visit in Egypt -> suggest
+OK   en | top attractions in Egypt -> suggest
+OK   en | where should I go -> suggest
+OK   en | what are some different places to see -> suggest
+OK   en | things to do in Egypt -> suggest
+OK   en | recommend something different -> suggest
+OK   en | any hidden gems? -> suggest
+OK   ar | ايه احسن اماكن في الاقصر -> suggest
+OK   ar | اماكن حلوه في اسوان ازورها -> suggest
+OK   en | best places to see in Luxor -> suggest
+OK   ar | احكيلي عن سيوه -> city_siwa
+OK   ar | الغردقه عاملة ازاي -> city_hurghada
+OK   en | what about Alexandria -> city_alexandria
+OK   ar | عايز احجز رحله -> how_book
+OK   ar | ازاي احجز -> how_book
+OK   ar | اعمل حجز ازاي -> how_book
+OK   en | I want to book a tour -> how_book
+OK   ar | ادفع ازاي -> payment
+OK   ar | بدفع بالكارت -> payment
+OK   en | can I pay by card -> payment
+OK   ar | الدفع فشل وفلوسي اتخصمت -> payment_failed
+OK   ar | عايز الغي الحجز -> cancel
+OK   ar | عايز فلوسي ترجع -> cancel
+OK   en | I want my money back -> cancel
+OK   ar | نسيت الباسورد -> login
+OK   ar | مش عارف ادخل على حسابي -> login
+OK   en | cant login to my account -> login
+OK   ar | عايز اكلم حد من خدمه العملاء -> contact
+OK   ar | رقم الدعم كام -> contact
+OK   ar | ازاي اتواصل معاكم -> contact
+OK   en | how can I contact you -> contact
+OK   ar | عايز اقدم شكوى -> complaint
+OK   en | I want to complain -> complaint
+OK   ar | امتى احسن وقت اسافر مصر -> best_time
+OK   ar | الجو عامل ايه في الشتا -> best_time
+OK   en | when is the best time to go -> best_time
+OK   ar | الرحله هتكلف كام -> budget
+OK   ar | بكام السفر لمصر -> budget
+OK   en | is Egypt expensive -> budget
+OK   ar | مصر امنه للسياح -> safety
+OK   ar | انا خايفه اسافر لوحدي -> safety
+OK   en | is it safe to travel alone -> safety
+OK   ar | محتاج فيزا لمصر -> visa
+OK   ar | ازاي اطلع تاشيره دخول -> visa
+OK   en | do I need a visa -> visa
+OK   ar | هروح الاقصر ازاي -> transport
+OK   ar | ازاي اتنقل بين المدن -> transport
+OK   en | how do I get around -> transport
+OK   ar | البس ايه في المساجد -> customs
+OK   ar | فين اكل حلال -> halal
+OK   ar | فيه مكان للصلاه -> halal
+OK   en | is the food halal -> halal
+OK   ar | عايز مرشد سياحي -> guides
+OK   en | how do I choose a guide -> guides
+OK   ar | جوازي ضاع -> emergency
+OK   ar | الحقوني -> emergency
+OK   en | I need help urgently -> emergency
+OK   ar | وصفة كيك -> fallback
+OK   en | who won the football match -> fallback
+72/72 passed
+
+==============================================================
+3. The page: AI answer, fallback, complaint flow  (node test/app-test.js)
+==============================================================
+PASS  welcome message is shown
+PASS  health was checked once
+PASS  ai flag is true
+PASS  AI answer shown in the bubble
+PASS  the message went to /api/chat once
+PASS  the chat history has the user message and the AI answer
+PASS  the chat history sent to the server ends with the user message
+PASS  chips are shown after an AI answer
+PASS  offline bot answered after a server error
+PASS  a note says the answer came from the offline version
+PASS  the failed request was still attempted
+PASS  offline bot answered after the server was down
+PASS  complaint flow answered locally
+PASS  no request was sent for the complaint flow
+PASS  complaint flow asked for the email
+PASS  no /api/chat call when the AI is off
+PASS  offline bot answered when the AI is off
+PASS  the chat history is cleared after a language switch
+PASS  the Arabic welcome message is shown
+
+19 passed, 0 failed
+
+==============================================================
+4. The server  (sh test/proxy-test.sh)
+==============================================================
+== 1. health with a key
+{"ok":true,"ai":true,"model":"gemini-3.5-flash-lite"}
+== 2. health without a key
+{"ok":true,"ai":false,"model":"gemini-3.5-flash-lite"}
+== 3. chat with a key (fake model)
+{"text":"AI ANSWER. got \"best places in Luxor\". roles=user. facts_luxor=true facts_luxor_ar=false facts_contact=true"}
+== 4. chat without a key
+503 {"fallback":true,"error":"no key set"}
+== 5. bad request (last message not from the user)
+400
+== 6. static files allowed / blocked
+/ -> 200
+/style.css -> 200
+/js/app.js -> 200
+/server/proxy.js -> 404
+/server/.env -> 404
+/../README.md -> 404
+== 7. arabic message
+{"text":"AI ANSWER. got \"ايه احسن اماكن في الاقصر\". roles=user. facts_luxor=false facts_luxor_ar=true facts_contact=true"}
+== 8. rate limit (22 quick messages, the last ones must be 429)
+200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 429 429 429 429 429 
+== 9. the model fails once, the server retries and still answers
+{"text":"AI ANSWER. got \"hello\". roles=user. facts_luxor=true facts_luxor_ar=false facts_contact=true"}
+1
+
+==============================================================
+5. The page in a real browser (headless Chrome, stand-in model)
+==============================================================
+The page was loaded, a question was typed, and the answer bubble and the
+follow-up buttons were checked in the screenshot.
+This is how the window.history bug was found: the first run showed the
+question with no answer at all.
+
+==============================================================
+6. One real run with the real key and the real model
+==============================================================
+Model: gemini-3.5-flash-lite (the free one). Server started with the real key,
+then three questions were sent through POST /api/chat. The key was read from a
+private file into an environment variable, never printed, and the file was
+deleted after the run.
+
+a) English, "best places in Luxor for two days" - 8.6 s
+   Welcome to Luxor. Luxor is best explored over two days to fully appreciate its
+   ancient wonders. For day one, we recommend visiting the Karnak and Luxor Temples
+   on the east bank. For day two, you can explore the Valley of the Kings,
+   Hatshepsut Temple, and the Colossi of Memnon on the west bank. It is best to
+   start your visits at 7:00 AM when the sites are cool and quiet, and a private
+   guide for one day is about 1,500 EGP as a sample price. If you have extra time,
+   you might also enjoy a sunrise hot air balloon ride over the west bank or a trip
+   to nearby Dendera and Abydos. Please let us know if you need help planning your
+   itinerary or booking a guide.
+
+b) Arabic, "ايه احسن اماكن في الاقصر ومحتاج كام يوم" - 1.1 s
+   مدينة الأقصر تحتاج إلى يومين لاستكشاف أبرز معالمها بشكل مريح. في اليوم الأول،
+   أنصحكم بزيارة معبد الكرنك ومعبد الأقصر في البر الشرقي. وفي اليوم الثاني، يمكنكم
+   زيارة وادي الملوك ومعبد حتشبسوت وتمثالا ممنون في البر الغربي. من الأفضل دائماً بدء
+   الجولة في الساعة السابعة صباحاً ليكون الجو لطيفاً والأماكن هادئة. كما يمكنكم
+   إضافة رحلة ممتعة بالبالون الطائر عند شروق الشمس فوق البر الغربي، أو زيارة معبدي
+   دندرة وأبيدوس القريبين. تذكروا أن أسعار التذاكر ومواعيد العمل قد تتغير، لذا يفضل
+   التأكد منها قبل زيارتكم. إذا كنتم بحاجة لأي حجز أو مساعدة إضافية في تنظيم
+   رحلتكم عبر منصة جايدر، أنا في خدمتكم.
+
+   Note: in one of the runs the model wrote "الججو" instead of "الجو", and
+   "كعر" instead of "سعر". The free model makes an occasional spelling mistake in
+   Arabic. The offline bot does not, so the fallback is the clean version.
+
+c) Off topic, "what is the weather like on the moon" - 2.1 s
+   While we certainly focus on incredible destinations right here on Earth, space
+   travel is quite a fascinating topic. On the moon, the weather is extreme because
+   there is no atmosphere, with temperatures swinging dramatically from boiling hot
+   during the lunar day to freezing cold at night. However, if you are planning a
+   trip with us, we recommend keeping your travels right here in Egypt, where you
+   can enjoy the wonderful sunshine and rich history instead. Please let us know if
+   you would like any travel suggestions or assistance with planning your Egyptian
+   adventure.
+
+   It answered the question instead of refusing, then came back to Egypt. This is
+   what was asked for.
+
+d) The model name is changeable. gemini-3.8-flash was tried on the same key and
+   answered 503, so it is not available on this free tier. The default stays
+   gemini-3.5-flash-lite.
+
+==============================================================
+7. What the page shows when the AI is down
+==============================================================
+It answers from the offline bot and puts a small grey line under the bubble:
+"Short answer from the offline version: the AI is not reachable right now."
+Before this, the fallback was silent and the user could not tell the two apart.
+Screenshot: chatbot-v2-offline-note.png
+
+==============================================================
+What is still not covered
+==============================================================
+- Answer quality over many questions: only three were asked live.
+- The free tier quota for a busy day. The server stops one visitor at 20 messages
+  a minute, and the page falls back to the offline bot if the quota runs out.
+- Windows or Mac: the server was run on Linux here. Node is the same on all three,
+  so the setup sheet covers the parts that differ (file names, terminal).
