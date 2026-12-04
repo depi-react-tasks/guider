@@ -1,0 +1,137 @@
+// proxy.js - small server for the chatbot.
+//  1. it serves the chatbot page (index.html, css, js)
+//  2. POST /api/chat sends the conversation to the AI model (Gemini) and returns the answer
+// The API key stays here, in server/.env. It is never sent to the browser.
+// No packages needed, only Node.js 18 or newer.
+//
+// Run:  node server/proxy.js      then open http://localhost:4000
+
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { systemPrompt, factsFor } = require('./prompt.js');
+
+// ---------- read server/.env (KEY=value per line) ----------
+try {
+  const env = fs.readFileSync(path.join(__dirname, '.env'), 'utf8');
+  env.split('\n').forEach((line) => {
+    const m = line.match(/^\s*([A-Z_]+)\s*=\s*(.*)\s*$/);
+    if (m && !process.env[m[1]]) process.env[m[1]] = m[2];
+  });
+} catch (e) { /* no .env file, that is fine, the page then uses the offline bot */ }
+
+const PORT = process.env.PORT || 4000;
+const KEY = process.env.GEMINI_API_KEY || '';
+const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+const BASE = process.env.GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com';
+const ROOT = path.join(__dirname, '..');
+
+// simple limit so nobody can spam the key: 20 messages per minute per IP
+const hits = {};
+function tooMany(ip) {
+  const now = Date.now();
+  hits[ip] = (hits[ip] || []).filter((t) => now - t < 60000);
+  hits[ip].push(now);
+  return hits[ip].length > 20;
+}
+
+// ---------- call the AI ----------
+async function askModel(history, lang) {
+  const last = history[history.length - 1].text;
+  const body = {
+    systemInstruction: { parts: [{ text: systemPrompt(lang) + '\n\nFACTS:\n' + factsFor(last, lang, history.slice(0, -1)) }] },
+    // the model wants roles "user" and "model"
+    contents: history.map((m) => ({ role: m.who === 'user' ? 'user' : 'model', parts: [{ text: m.text }] })),
+    generationConfig: { temperature: 0.5, maxOutputTokens: 600 },
+  };
+  // one retry: a busy or dropped request should not send the user to the offline bot
+  let res;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      res = await fetch(BASE + '/v1beta/models/' + MODEL + ':generateContent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': KEY },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(15000),
+      });
+      if (res.ok) break;
+      console.log('model answered ' + res.status + ' (attempt ' + attempt + ')');
+    } catch (e) {
+      console.log('model call failed: ' + e.message + ' (attempt ' + attempt + ')');
+      res = null;
+    }
+    if (attempt === 1) await new Promise((r) => setTimeout(r, 700));
+  }
+  if (!res || !res.ok) throw new Error('model error ' + (res ? res.status : 'no response'));
+  const data = await res.json();
+  const parts = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
+  const text = parts.map((p) => p.text || '').join('').trim();
+  if (!text) throw new Error('empty answer');
+  return cleanAnswer(text);
+}
+
+// the page shows the answer as plain text, so remove markdown marks the model may add
+function cleanAnswer(text) {
+  return text
+    .replace(/\*\*/g, '')                 // **bold**
+    .replace(/__/g, '')                     // __bold__
+    .replace(/^\s*[*-]\s+/gm, '• ')        // - item  /  * item
+    .replace(/\n{3,}/g, '\n\n')             // too many empty lines
+    .trim();
+}
+
+function send(res, code, obj) {
+  res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8' });
+  res.end(JSON.stringify(obj));
+}
+
+// ---------- routes ----------
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png' };
+
+http.createServer(async (req, res) => {
+  if (req.method === 'GET' && req.url === '/api/health') {
+    return send(res, 200, { ok: true, ai: !!KEY, model: MODEL });
+  }
+
+  if (req.method === 'POST' && req.url === '/api/chat') {
+    if (!KEY) return send(res, 503, { fallback: true, error: 'no key set' });
+    if (tooMany(req.socket.remoteAddress)) return send(res, 429, { fallback: true, error: 'too many requests' });
+    let raw = '';
+    req.on('data', (c) => { raw += c; if (raw.length > 20000) req.destroy(); });
+    req.on('end', async () => {
+      try {
+        const input = JSON.parse(raw);
+        const lang = input.lang === 'ar' ? 'ar' : 'en';
+        // keep only the last 10 messages, text only, max 1000 characters each
+        const history = (input.history || []).slice(-10)
+          .filter((m) => m && (m.who === 'user' || m.who === 'bot') && typeof m.text === 'string')
+          .map((m) => ({ who: m.who, text: m.text.slice(0, 1000) }));
+        if (!history.length || history[history.length - 1].who !== 'user') return send(res, 400, { error: 'bad request' });
+        // the model needs the first message to be from the user
+        while (history.length && history[0].who !== 'user') history.shift();
+        const text = await askModel(history, lang);
+        send(res, 200, { text: text });
+      } catch (e) {
+        // any problem: tell the page to use the offline bot
+        console.log('chat error:', e.message);
+        send(res, 502, { fallback: true, error: 'ai unavailable' });
+      }
+    });
+    return;
+  }
+
+  // static files
+  let file = req.url.split('?')[0];
+  if (file === '/') file = '/index.html';
+  const full = path.normalize(path.join(ROOT, file));
+  const allowed = ['/index.html', '/style.css', '/design-system.css'].includes(file) || file.startsWith('/js/');
+  if (!allowed || !full.startsWith(ROOT)) { res.writeHead(404); return res.end('Not found'); }
+  fs.readFile(full, (err, buf) => {
+    if (err) { res.writeHead(404); return res.end('Not found'); }
+    res.writeHead(200, { 'Content-Type': types[path.extname(full)] || 'text/plain' });
+    res.end(buf);
+  });
+}).listen(PORT, () => {
+  console.log('Guider chatbot running on http://localhost:' + PORT);
+  console.log(KEY ? 'AI is ON (model ' + MODEL + ')' : 'No GEMINI_API_KEY found: using the offline bot only');
+});
