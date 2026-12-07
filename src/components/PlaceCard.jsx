@@ -1,41 +1,35 @@
-// One destination / hidden-gem card.
+// One destination / hidden-gem card, built from the design system card classes.
 export default function PlaceCard({ place }) {
   return (
-    <article className="group overflow-hidden rounded-card border border-surface-muted2 bg-white shadow-card transition hover:shadow-hover">
-      <div className="relative h-44 overflow-hidden">
-        <img
-          src={place.image}
-          alt={place.name}
-          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-        />
+    <article className="gd-card">
+      <div className="relative">
+        <img src={place.image} alt={place.name} className="gd-card-img" />
         {place.badge && (
-          <span className="absolute left-3 top-3 rounded-full bg-gold/95 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-primary-ink">
-            {place.badge}
-          </span>
+          <span className="gd-badge absolute left-3 top-3">{place.badge}</span>
         )}
-        <button className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-ink-soft hover:text-primary" aria-label="Save">
-          <span className="msym text-[18px]">favorite</span>
+        <button className="gd-icon-btn absolute right-2 top-2" aria-label="Save" style={{ background: 'rgba(255,255,255,.9)' }}>
+          <span className="gd-icon">favorite</span>
         </button>
       </div>
 
-      <div className="p-4">
-        <h3 className="text-[17px] font-bold text-primary-ink">{place.name}</h3>
-        <div className="mt-1 flex items-center justify-between text-xs text-ink-soft">
-          <span className="flex items-center gap-1">
-            <span className="msym text-[14px] text-ink-muted">location_on</span>
+      <div className="gd-card-body">
+        <h3 className="gd-h3">{place.name}</h3>
+        <div className="gd-row gd-mt-2" style={{ justifyContent: 'space-between' }}>
+          <span className="gd-text-muted gd-row" style={{ gap: 4 }}>
+            <span className="gd-icon" style={{ fontSize: 14 }}>location_on</span>
             {place.city}
           </span>
-          <span className="flex items-center gap-1 font-semibold text-ink">
-            <span className="msym text-[14px] text-gold">star</span>
+          <span className="gd-rating gd-row" style={{ gap: 4 }}>
+            <span className="gd-icon gd-star" style={{ fontSize: 14 }}>star</span>
             {place.rating}
-            <span className="font-normal text-ink-muted">({place.reviews || '4k'})</span>
+            <span className="gd-text-muted">({place.reviews || '4k'})</span>
           </span>
         </div>
 
-        <div className="mt-4 flex items-center justify-between border-t border-surface-muted2 pt-3">
-          <span className="text-sm font-bold text-primary">{place.price}</span>
-          <button className="btn-outline px-3 py-1.5 text-xs">
-            <span className="msym text-[14px]">add</span> Add to AI Trip
+        <div className="gd-card-footer">
+          <span className="gd-price">{place.price}</span>
+          <button className="gd-btn gd-btn-outline" style={{ padding: '6px 12px', fontSize: 12 }}>
+            <span className="gd-icon" style={{ fontSize: 14 }}>add</span> Add to AI Trip
           </button>
         </div>
       </div>
