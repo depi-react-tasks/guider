@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { FaGoogle, FaFacebookF } from 'react-icons/fa'
 import AuthHero from '../components/AuthHero.jsx'
 import { api, demoSession, saveSession } from '../lib/api.js'
 
@@ -130,8 +131,12 @@ export default function Signup() {
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <button className="gd-btn gd-btn-soft gd-btn-full">Sign up with Google</button>
-            <button className="gd-btn gd-btn-soft gd-btn-full">Sign up with Facebook</button>
+            <button type="button" className="gd-btn gd-btn-soft gd-btn-full">
+              <FaGoogle size={16} /> Sign up with Google
+            </button>
+            <button type="button" className="gd-btn gd-btn-soft gd-btn-full">
+              <FaFacebookF size={16} /> Sign up with Facebook
+            </button>
           </div>
 
           <p className="gd-text-soft mt-8 text-center">
