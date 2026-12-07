@@ -1,2 +1,2 @@
 // Shown small in the footer so we can tell which build someone is looking at.
-export const BUILD = 'v1.8 · 28 Nov 2026 13:30'
+export const BUILD = 'v2.0 · 7 Dec 2026 · design system'
