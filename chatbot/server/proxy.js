@@ -85,8 +85,39 @@ function send(res, code, obj) {
   res.end(JSON.stringify(obj));
 }
 
-// ---------- routes ----------
+// ---------- static files ----------
+// Only these files are public. Everything else in the project (server/.env
+// with the key, prompt.js, the test files) stays private, even when the url
+// tries to walk out of the folder with ../ or %2e%2e.
+const PUBLIC_FILES = ['/index.html', '/style.css', '/design-system.css'];
+const PUBLIC_JS_DIR = path.join(ROOT, 'js');
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png' };
+
+// Turns a url into a file on disk, or null when that url is not allowed.
+function publicPath(url) {
+  let file = url.split('?')[0];
+  try {
+    file = decodeURIComponent(file);       // so %2e%2e is treated like ..
+  } catch (e) {
+    return null;                           // broken encoding
+  }
+  if (file === '/') file = '/index.html';
+  if (file.includes('\\') || file.includes('\0')) return null;
+
+  // resolve first, then check: the real path has to stay inside the project
+  const full = path.resolve(ROOT, '.' + file);
+  const rel = path.relative(ROOT, full);
+  if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) return null;
+
+  // check the allowlist against the resolved path, not the typed url
+  const clean = '/' + rel.split(path.sep).join('/');
+  if (PUBLIC_FILES.includes(clean)) return full;
+  // the page scripts: real files sitting directly inside js/
+  if (clean.startsWith('/js/') && path.dirname(full) === PUBLIC_JS_DIR) return full;
+  return null;
+}
+
+// ---------- routes ----------
 
 http.createServer(async (req, res) => {
   if (req.method === 'GET' && req.url === '/api/health') {
@@ -121,17 +152,15 @@ http.createServer(async (req, res) => {
   }
 
   // static files
-  let file = req.url.split('?')[0];
-  if (file === '/') file = '/index.html';
-  const full = path.normalize(path.join(ROOT, file));
-  const allowed = ['/index.html', '/style.css', '/design-system.css'].includes(file) || file.startsWith('/js/');
-  if (!allowed || !full.startsWith(ROOT)) { res.writeHead(404); return res.end('Not found'); }
+  const full = publicPath(req.url);
+  if (!full) { res.writeHead(404); return res.end('Not found'); }
   fs.readFile(full, (err, buf) => {
     if (err) { res.writeHead(404); return res.end('Not found'); }
     res.writeHead(200, { 'Content-Type': types[path.extname(full)] || 'text/plain' });
     res.end(buf);
   });
-}).listen(PORT, () => {
+}).listen(PORT, '127.0.0.1', () => {
+  // 127.0.0.1 means this laptop only, nothing else on the wifi can reach it
   console.log('Guider chatbot running on http://localhost:' + PORT);
   console.log(KEY ? 'AI is ON (model ' + MODEL + ')' : 'No GEMINI_API_KEY found: using the offline bot only');
 });
