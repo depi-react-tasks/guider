@@ -9,6 +9,7 @@ import { getReply, looksArabic, ui } from '../lib/chatBrain.js'
 // follow that language (Arabic flips the layout to right-to-left).
 // It tries the backend first and falls back to the built-in knowledge base,
 // so the demo works even without the Node server running.
+// The chat box, bubbles and input row come from design-system.css.
 
 export default function Chat() {
   const [lang, setLang] = useState(null)        // null = show the language picker
@@ -67,16 +68,18 @@ export default function Chat() {
   // ---------- language picker ----------
   if (!lang) {
     return (
-      <div className="min-h-screen bg-surface">
+      <div className="gd-page">
         <Navbar />
-        <section className="container-page flex max-w-3xl flex-col items-center py-16">
-          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white">
-            <span className="msym text-[26px]">auto_awesome</span>
+        <section className="gd-container flex max-w-3xl flex-col items-center py-16">
+          <span
+            className="flex items-center justify-center"
+            style={{ height: 56, width: 56, borderRadius: 'var(--gd-radius-pill)', background: 'var(--gd-primary)', color: '#fff' }}
+          >
+            <span className="gd-icon" style={{ fontSize: 26 }}>auto_awesome</span>
           </span>
-          <h1 className="mt-5 text-center text-2xl font-extrabold text-primary-ink md:text-3xl">
-            Choose your language · اختار لغتك
-          </h1>
-          <p className="mt-2 max-w-md text-center text-sm text-ink-soft">
+          <h1 className="gd-h1 mt-4 text-center">Choose your language</h1>
+          <p className="gd-h2 mt-1 text-center" dir="rtl">اختار لغتك</p>
+          <p className="gd-text-soft mt-2 max-w-md text-center">
             I answer in the language you pick, and you can switch any time.
             <br />
             سأجيب باللغة التي تختارها، وتقدر تغيرها في أي وقت.
@@ -85,31 +88,31 @@ export default function Chat() {
           <div className="mt-8 grid w-full max-w-md gap-3 sm:grid-cols-2">
             <button
               onClick={() => pickLanguage('en')}
-              className="card flex items-center justify-between p-5 text-left transition hover:border-primary"
+              className="gd-card gd-row"
+              style={{ justifyContent: 'space-between', padding: 20, textAlign: 'left' }}
             >
               <span>
-                <span className="block text-base font-extrabold text-primary-ink">English</span>
-                <span className="text-xs text-ink-soft">Continue in English</span>
+                <span className="gd-h3 block">English</span>
+                <span className="gd-text-muted">Continue in English</span>
               </span>
-              <span className="msym text-[22px] text-primary">east</span>
+              <span className="gd-icon" style={{ fontSize: 22, color: 'var(--gd-primary)' }}>east</span>
             </button>
 
             <button
               onClick={() => pickLanguage('ar')}
               dir="rtl"
-              className="card flex items-center justify-between p-5 text-right transition hover:border-primary"
+              className="gd-card gd-row"
+              style={{ justifyContent: 'space-between', padding: 20, textAlign: 'right' }}
             >
               <span>
-                <span className="block text-base font-extrabold text-primary-ink">العربية</span>
-                <span className="text-xs text-ink-soft">تابع بالعربية</span>
+                <span className="gd-h3 block">العربية</span>
+                <span className="gd-text-muted">تابع بالعربية</span>
               </span>
-              <span className="msym text-[22px] text-primary">west</span>
+              <span className="gd-icon" style={{ fontSize: 22, color: 'var(--gd-primary)' }}>west</span>
             </button>
           </div>
 
-          <p className="mt-8 max-w-md text-center text-[11px] leading-relaxed text-ink-muted">
-            {ui.en.demoNote}
-          </p>
+          <p className="gd-text-muted mt-8 max-w-md text-center">{ui.en.demoNote}</p>
         </section>
       </div>
     )
@@ -117,32 +120,50 @@ export default function Chat() {
 
   // ---------- chat ----------
   return (
-    <div className="min-h-screen bg-surface" dir={t.dir} lang={lang}>
+    <div className="gd-page" dir={t.dir} lang={lang}>
       <Navbar />
 
-      <section className="container-page grid max-w-5xl gap-6 py-8 lg:grid-cols-[1fr_260px]">
-        <div className="card flex h-[70vh] min-h-[520px] flex-col overflow-hidden">
+      <section className="gd-container grid max-w-5xl gap-6 py-8 lg:grid-cols-[1fr_260px]">
+        <div className="gd-card gd-chat">
           {/* header */}
-          <div className="flex items-center gap-3 border-b border-surface-muted2 px-5 py-4">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white">
-              <span className="msym text-[20px]">auto_awesome</span>
+          <div className="gd-chat-header">
+            <span className="gd-chat-avatar">
+              <span className="gd-icon">auto_awesome</span>
             </span>
             <div className="flex-1">
-              <p className="text-sm font-extrabold text-primary-ink">{t.title}</p>
-              <p className="text-[11px] text-ink-muted">{t.subtitle}</p>
+              <p className="gd-h3">{t.title}</p>
+              <p className="gd-text-muted">{t.subtitle}</p>
             </div>
 
             {/* language switch */}
-            <div className="flex items-center gap-1 rounded-full bg-surface-muted p-1 text-[11px] font-bold">
+            <div className="gd-row" style={{ gap: 4, background: 'var(--gd-muted)', borderRadius: 'var(--gd-radius-pill)', padding: 4 }}>
               <button
                 onClick={() => switchLanguage('en')}
-                className={`rounded-full px-2.5 py-1 ${lang === 'en' ? 'bg-white text-primary-ink' : 'text-ink-soft'}`}
+                style={{
+                  border: 0,
+                  cursor: 'pointer',
+                  padding: '4px 10px',
+                  borderRadius: 'var(--gd-radius-pill)',
+                  fontSize: 11,
+                  fontWeight: 700,
+                  background: lang === 'en' ? '#fff' : 'transparent',
+                  color: lang === 'en' ? 'var(--gd-primary-ink)' : 'var(--gd-ink-soft)',
+                }}
               >
                 EN
               </button>
               <button
                 onClick={() => switchLanguage('ar')}
-                className={`rounded-full px-2.5 py-1 ${lang === 'ar' ? 'bg-white text-primary-ink' : 'text-ink-soft'}`}
+                style={{
+                  border: 0,
+                  cursor: 'pointer',
+                  padding: '4px 10px',
+                  borderRadius: 'var(--gd-radius-pill)',
+                  fontSize: 11,
+                  fontWeight: 700,
+                  background: lang === 'ar' ? '#fff' : 'transparent',
+                  color: lang === 'ar' ? 'var(--gd-primary-ink)' : 'var(--gd-ink-soft)',
+                }}
               >
                 عربي
               </button>
@@ -150,36 +171,22 @@ export default function Chat() {
           </div>
 
           {/* messages */}
-          <div className="flex-1 space-y-3 overflow-y-auto px-5 py-4">
+          <div className="gd-chat-messages">
             {messages.map((m, i) => (
-              <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                <div
-                  className={`max-w-[80%] rounded-card px-4 py-3 text-sm leading-relaxed ${
-                    m.role === 'user' ? 'bg-primary text-white' : 'bg-surface-muted text-ink'
-                  }`}
-                >
-                  {m.text}
-                </div>
+              <div key={i} className={m.role === 'user' ? 'gd-bubble gd-bubble-user' : 'gd-bubble gd-bubble-bot'}>
+                {m.text}
               </div>
             ))}
 
-            {typing && (
-              <div className="flex justify-start">
-                <div className="rounded-card bg-surface-muted px-4 py-3 text-sm text-ink-muted">{t.typing}</div>
-              </div>
-            )}
+            {typing && <div className="gd-bubble gd-bubble-bot" style={{ color: 'var(--gd-ink-muted)' }}>{t.typing}</div>}
             <div ref={endRef} />
           </div>
 
           {/* suggestions */}
           {messages.length <= 2 && (
-            <div className="flex flex-wrap gap-2 border-t border-surface-muted2 px-5 py-3">
+            <div className="gd-chat-suggestions">
               {t.suggestions.map((s) => (
-                <button
-                  key={s}
-                  onClick={() => send(s)}
-                  className="rounded-full border border-surface-muted2 px-3 py-1.5 text-xs font-semibold text-ink-soft transition hover:border-primary hover:text-primary"
-                >
+                <button key={s} onClick={() => send(s)} className="gd-chip">
                   {s}
                 </button>
               ))}
@@ -192,43 +199,47 @@ export default function Chat() {
               e.preventDefault()
               send(input)
             }}
-            className="flex items-center gap-2 border-t border-surface-muted2 p-3"
+            className="gd-chat-input"
           >
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder={t.placeholder}
-              className="input"
+              className="gd-input"
               aria-label={t.placeholder}
             />
-            <button type="submit" className="btn-primary shrink-0" disabled={typing} aria-label={t.send}>
-              <span className="msym text-[18px]">send</span>
+            <button type="submit" className="gd-btn gd-btn-primary" disabled={typing} aria-label={t.send}>
+              <span className="gd-icon" style={{ fontSize: 18 }}>send</span>
             </button>
           </form>
         </div>
 
         <aside className="space-y-4">
-          <div className="card p-5">
-            <p className="eyebrow text-ink-muted">{t.tryAsking}</p>
-            <ul className="mt-3 space-y-2 text-sm text-ink-soft">
-              {t.suggestions.map((s) => (
-                <li key={s}>“{s}”</li>
-              ))}
-            </ul>
+          <div className="gd-card">
+            <div className="gd-card-body">
+              <p className="gd-eyebrow">{t.tryAsking}</p>
+              <ul className="gd-mt-2 space-y-2" style={{ listStyle: 'none', padding: 0 }}>
+                {t.suggestions.map((s) => (
+                  <li key={s} className="gd-text-soft">“{s}”</li>
+                ))}
+              </ul>
+            </div>
           </div>
 
-          <div className="card p-5">
-            <p className="text-sm font-bold text-primary-ink">{t.preferPerson}</p>
-            <p className="mt-1 text-xs text-ink-soft">{t.preferPersonText}</p>
-            <Link to="/contact" className="btn-outline mt-3 w-full justify-center">
-              <span className="msym text-[16px]">support_agent</span> {t.contacts}
-            </Link>
-            <Link to="/planner" className="btn-soft mt-2 w-full justify-center">
-              <span className="msym text-[16px]">route</span> {t.planner}
-            </Link>
+          <div className="gd-card">
+            <div className="gd-card-body">
+              <p className="gd-h3">{t.preferPerson}</p>
+              <p className="gd-text-muted mt-1">{t.preferPersonText}</p>
+              <Link to="/contact" className="gd-btn gd-btn-outline gd-btn-full gd-mt-2">
+                <span className="gd-icon" style={{ fontSize: 16 }}>support_agent</span> {t.contacts}
+              </Link>
+              <Link to="/planner" className="gd-btn gd-btn-soft gd-btn-full gd-mt-2">
+                <span className="gd-icon" style={{ fontSize: 16 }}>route</span> {t.planner}
+              </Link>
+            </div>
           </div>
 
-          <p className="px-1 text-[11px] leading-relaxed text-ink-muted">{t.demoNote}</p>
+          <p className="gd-text-muted">{t.demoNote}</p>
         </aside>
       </section>
     </div>
