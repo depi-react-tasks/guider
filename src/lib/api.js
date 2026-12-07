@@ -1,5 +1,8 @@
 // Talks to the backend in /server.
 //
+// We use axios for the requests, so every call goes through one client with
+// the same base url and the same error handling.
+//
 // On the live demo (GitHub Pages) there is no backend running, so every call
 // here quietly falls back to the local mock data. That way the site always
 // works when someone opens the link, and the same code uses the real API
@@ -8,19 +11,29 @@
 // To point the frontend at a deployed backend later, set VITE_API_URL,
 // for example: VITE_API_URL=https://guider-api.example.com npm run build
 
+import axios from 'axios'
+
 const BASE = import.meta.env.VITE_API_URL || 'http://localhost:4000'
+
+// One client for the whole app.
+const client = axios.create({
+  baseURL: BASE,
+  timeout: 8000,
+  headers: { 'Content-Type': 'application/json' },
+})
 
 async function request(path, options = {}) {
   try {
-    const response = await fetch(`${BASE}${path}`, {
-      headers: { 'Content-Type': 'application/json' },
-      ...options,
-    })
-    const data = await response.json().catch(() => ({}))
-    if (!response.ok) return { error: data.error || `API ${response.status}` }
-    return data
+    const response = await client.request({ url: path, ...options })
+    return response.data
   } catch (error) {
-    // No backend reachable: the caller decides what to show instead.
+    // The server answered, but with an error: show its message.
+    if (error.response) {
+      const data = error.response.data || {}
+      return { error: data.error || `API ${error.response.status}` }
+    }
+    // Nothing answered (the live demo has no server): the caller decides
+    // what to show instead.
     return null
   }
 }
@@ -31,19 +44,18 @@ export const api = {
   places: (params = '') => request(`/api/places${params}`),
   place: (id) => request(`/api/places/${id}`),
 
-  signup: (body) => request('/api/auth/signup', { method: 'POST', body: JSON.stringify(body) }),
-  login: (body) => request('/api/auth/login', { method: 'POST', body: JSON.stringify(body) }),
+  signup: (body) => request('/api/auth/signup', { method: 'POST', data: body }),
+  login: (body) => request('/api/auth/login', { method: 'POST', data: body }),
 
   bookings: (userId) => request(`/api/bookings?userId=${userId}`),
-  createBooking: (body) => request('/api/bookings', { method: 'POST', body: JSON.stringify(body) }),
+  createBooking: (body) => request('/api/bookings', { method: 'POST', data: body }),
   cancelBooking: (id) => request(`/api/bookings/${id}`, { method: 'DELETE' }),
 
   saved: (userId) => request(`/api/saved?userId=${userId}`),
-  savePlace: (body) => request('/api/saved', { method: 'POST', body: JSON.stringify(body) }),
+  savePlace: (body) => request('/api/saved', { method: 'POST', data: body }),
   unsavePlace: (placeId, userId) => request(`/api/saved/${placeId}?userId=${userId}`, { method: 'DELETE' }),
 
-  chat: (message, history) =>
-    request('/api/chat', { method: 'POST', body: JSON.stringify({ message, history }) }),
+  chat: (message, history) => request('/api/chat', { method: 'POST', data: { message, history } }),
 }
 
 // Login state for the demo.
