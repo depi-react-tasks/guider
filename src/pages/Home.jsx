@@ -8,6 +8,8 @@ import PlaceCard from '../components/PlaceCard.jsx'
 import { categories, destinations, hiddenGems, heroSlides, planSteps } from '../data/places.js'
 import { isLoggedIn } from '../lib/api.js'
 
+// Home page. The look comes from design-system.css: gd-page, gd-hero,
+// gd-card, gd-chip, gd-btn and so on. Only the grid/spacing uses tailwind.
 export default function Home() {
   // Simple carousel: change the hero photo every 6 seconds.
   const [slide, setSlide] = useState(0)
@@ -20,12 +22,12 @@ export default function Home() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-surface">
+    <div className="gd-page">
       <Navbar />
 
       {/* ---------- HERO ---------- */}
-      <section className="container-page pt-6">
-        <div className="relative overflow-hidden rounded-[28px]">
+      <section className="gd-container" style={{ paddingTop: 'var(--gd-space-6)' }}>
+        <div className="relative overflow-hidden" style={{ borderRadius: 'var(--gd-radius-hero)' }}>
           {heroSlides.map((item, index) => (
             <img
               key={item.place}
@@ -42,19 +44,20 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-r from-deep/85 via-deep/55 to-deep/10" />
 
           {/* handwritten note, like the original design */}
-          <span className="absolute right-8 top-8 hidden rotate-[-3deg] rounded-full bg-deep/70 px-4 py-1 font-script text-lg text-gold md:block">
+          <span
+            className="gd-script absolute right-8 top-6 hidden md:block"
+            style={{ color: 'var(--gd-gold)', fontSize: 20 }}
+          >
             More than just tourist spots!
           </span>
 
           <div className="absolute inset-0 flex flex-col justify-center px-8 md:px-14">
-            <span className="w-fit rounded-full bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-primary-container">
-              Welcome to Guider
-            </span>
-            <h1 className="mt-4 max-w-2xl text-4xl font-extrabold leading-[1.05] text-white md:text-6xl">
+            <span className="gd-eyebrow" style={{ color: 'var(--gd-primary-container)' }}>Welcome to Guider</span>
+            <h1 className="gd-h1 mt-3" style={{ color: '#fff' }}>
               Discover Beyond <br />
-              <span className="text-primary-container">the Known.</span>
+              <span style={{ color: 'var(--gd-primary-container)' }}>the Known.</span>
             </h1>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/80 md:text-base">
+            <p className="gd-text mt-4 max-w-xl" style={{ color: 'rgba(255,255,255,.8)' }}>
               Explore the most loved places and hidden gems across Egypt — from iconic landmarks to ancient local
               treasures.
             </p>
@@ -69,38 +72,41 @@ export default function Home() {
                   key={item.place}
                   onClick={() => setSlide(index)}
                   aria-label={'Show ' + item.place}
-                  className={
-                    'h-2 rounded-full transition-all ' +
-                    (index === slide ? 'w-6 bg-primary-container' : 'w-2 bg-white/50')
-                  }
+                  style={{
+                    height: 8,
+                    border: 0,
+                    cursor: 'pointer',
+                    borderRadius: 'var(--gd-radius-pill)',
+                    width: index === slide ? 24 : 8,
+                    background: index === slide ? 'var(--gd-primary-container)' : 'rgba(255,255,255,.5)',
+                  }}
                 />
               ))}
-              <span className="ml-2 text-xs text-white/70">{heroSlides[slide].place}</span>
+              <span className="gd-text-muted ml-2" style={{ color: 'rgba(255,255,255,.7)' }}>
+                {heroSlides[slide].place}
+              </span>
             </div>
           </div>
         </div>
       </section>
 
       {/* ---------- CATEGORY CHIPS ---------- */}
-      <section className="container-page mt-6">
-        <div className="flex flex-wrap gap-2">
+      <section className="gd-container gd-mt-6">
+        <div className="gd-chips">
           {categories.map((cat) => (
-            <button
-              key={cat.label}
-              className="flex items-center gap-2 rounded-full border border-surface-muted2 bg-white px-4 py-2 text-sm font-semibold text-ink-soft transition hover:border-primary hover:text-primary"
-            >
-              <span className="msym text-[18px] text-primary">{cat.icon}</span>
+            <button key={cat.label} className="gd-chip gd-row" style={{ gap: 6 }}>
+              <span className="gd-icon" style={{ fontSize: 18, color: 'var(--gd-primary)' }}>{cat.icon}</span>
               {cat.label}
             </button>
           ))}
-          <button className="flex items-center gap-2 rounded-full border border-surface-muted2 bg-white px-4 py-2 text-sm font-semibold text-ink-soft">
-            More <span className="msym text-[18px]">expand_more</span>
+          <button className="gd-chip gd-row" style={{ gap: 6 }}>
+            More <span className="gd-icon" style={{ fontSize: 18 }}>expand_more</span>
           </button>
         </div>
       </section>
 
       {/* ---------- POPULAR DESTINATIONS ---------- */}
-      <section className="container-page mt-14">
+      <section className="gd-container gd-mt-6" style={{ marginTop: 'var(--gd-space-14)' }}>
         <SectionHeader
           icon="explore"
           title="Popular Destinations"
@@ -115,7 +121,7 @@ export default function Home() {
       </section>
 
       {/* ---------- HIDDEN GEMS ---------- */}
-      <section className="container-page mt-16">
+      <section className="gd-container" style={{ marginTop: 'var(--gd-space-14)' }}>
         <SectionHeader
           icon="diamond"
           title="Hidden Gems"
@@ -130,19 +136,19 @@ export default function Home() {
       </section>
 
       {/* ---------- AI CONCIERGE ---------- */}
-      <section className="container-page mt-16">
-        <div className="grid overflow-hidden rounded-[28px] bg-deep text-white md:grid-cols-[1.1fr_0.9fr]">
-          <div className="p-8 md:p-10">
-            <span className="eyebrow text-primary-container">AI Concierge</span>
-            <h2 className="mt-3 text-3xl font-extrabold">Plan Your Trip</h2>
-            <p className="mt-2 max-w-sm text-sm text-white/70">
+      <section className="gd-container" style={{ marginTop: 'var(--gd-space-14)' }}>
+        <div className="gd-hero grid md:grid-cols-[1.1fr_0.9fr]" style={{ padding: 0 }}>
+          <div style={{ padding: 'var(--gd-space-8)' }}>
+            <span className="gd-eyebrow" style={{ color: 'var(--gd-primary-container)' }}>AI Concierge</span>
+            <h2 className="gd-h2 mt-2" style={{ color: '#fff' }}>Plan Your Trip</h2>
+            <p className="gd-text mt-2 max-w-sm" style={{ color: 'rgba(255,255,255,.7)' }}>
               Let our AI trip planner create your custom journey in Egypt!
             </p>
 
-            <div className="mt-6 space-y-4">
-              <label className="block">
-                <span className="mb-1 block text-xs font-semibold text-white/60">Your Preferred Vibe / City</span>
-                <select className="w-full rounded-control bg-white/10 px-4 py-3 text-sm text-white focus:outline-none">
+            <div className="gd-form mt-6">
+              <label>
+                <span className="gd-label" style={{ color: 'rgba(255,255,255,.7)' }}>Your Preferred Vibe / City</span>
+                <select className="gd-input">
                   <option>Cairo &amp; Pyramids Highlights</option>
                   <option>Luxor &amp; Aswan Nile Cruise</option>
                   <option>Sinai Coastal &amp; Bedouin Trek</option>
@@ -151,17 +157,17 @@ export default function Home() {
               </label>
 
               <div className="grid grid-cols-2 gap-3">
-                <label className="block">
-                  <span className="mb-1 block text-xs font-semibold text-white/60">Budget Tier</span>
-                  <select className="w-full rounded-control bg-white/10 px-3 py-3 text-sm text-white focus:outline-none">
+                <label>
+                  <span className="gd-label" style={{ color: 'rgba(255,255,255,.7)' }}>Budget Tier</span>
+                  <select className="gd-input">
                     <option>Balanced ($$)</option>
                     <option>Backpacker ($)</option>
                     <option>Luxury / Private ($$$)</option>
                   </select>
                 </label>
-                <label className="block">
-                  <span className="mb-1 block text-xs font-semibold text-white/60">Travelers</span>
-                  <select className="w-full rounded-control bg-white/10 px-3 py-3 text-sm text-white focus:outline-none">
+                <label>
+                  <span className="gd-label" style={{ color: 'rgba(255,255,255,.7)' }}>Travelers</span>
+                  <select className="gd-input">
                     <option>2 Travelers</option>
                     <option>Solo Adventurer</option>
                     <option>Family (3-5)</option>
@@ -172,25 +178,37 @@ export default function Home() {
 
               <Link
                 to={isLoggedIn() ? '/planner' : '/login'}
-                className="btn-primary w-full justify-center bg-primary-container text-primary-ink hover:bg-white"
+                className="gd-btn gd-btn-primary gd-btn-full"
+                style={{ background: 'var(--gd-primary-container)', color: 'var(--gd-primary-ink)' }}
               >
-                <span className="msym text-[18px]">auto_awesome</span> Plan My Trip
+                <span className="gd-icon" style={{ fontSize: 18 }}>auto_awesome</span> Plan My Trip
               </Link>
             </div>
           </div>
 
-          <div className="bg-white/5 p-8 md:p-10">
+          <div style={{ padding: 'var(--gd-space-8)', background: 'rgba(255,255,255,.05)' }}>
             <div className="flex items-center justify-between">
-              <span className="eyebrow text-white/60">Suggested 3-Day Outline</span>
-              <span className="rounded-full bg-gold/20 px-3 py-1 text-xs font-bold text-gold">Est: $420 / pers</span>
+              <span className="gd-eyebrow" style={{ color: 'rgba(255,255,255,.6)' }}>Suggested 3-Day Outline</span>
+              <span className="gd-badge" style={{ background: 'rgba(244,180,70,.2)', color: 'var(--gd-gold)' }}>
+                Est: $420 / pers
+              </span>
             </div>
-            <ul className="mt-5 space-y-4">
+            <ul className="mt-5 space-y-4" style={{ listStyle: 'none', padding: 0 }}>
               {planSteps.map((step) => (
                 <li key={step.day} className="flex gap-3">
-                  <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-primary-container text-xs font-bold text-primary-ink">
+                  <span
+                    className="flex flex-none items-center justify-center text-xs font-bold"
+                    style={{
+                      height: 32,
+                      width: 32,
+                      borderRadius: 'var(--gd-radius-pill)',
+                      background: 'var(--gd-primary-container)',
+                      color: 'var(--gd-primary-ink)',
+                    }}
+                  >
                     {step.day}
                   </span>
-                  <p className="pt-1.5 text-sm text-white/80">{step.title}</p>
+                  <p className="pt-1.5 text-sm" style={{ color: 'rgba(255,255,255,.8)' }}>{step.title}</p>
                 </li>
               ))}
             </ul>
@@ -199,26 +217,28 @@ export default function Home() {
       </section>
 
       {/* ---------- TESTIMONIAL ---------- */}
-      <section className="container-page mt-16">
-        <div className="rounded-[28px] border border-surface-muted2 bg-white p-8 md:p-10">
-          <span className="msym text-4xl text-primary">format_quote</span>
-          <h2 className="mt-2 text-2xl font-extrabold text-primary-ink">What Our Travelers Say</h2>
-          <div className="mt-4 flex gap-1 text-gold">
-            {[1, 2, 3, 4, 5].map((star) => (
-              <span key={star} className="msym msym-fill text-[18px]">
-                star
-              </span>
-            ))}
-          </div>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft">
-            "Guider helped me find amazing hidden spots in Egypt that no commercial agency offered. The Siwa salt lake
-            camp was completely unforgettable!"
-          </p>
-          <div className="mt-6 flex items-center gap-3">
-            <img src="img/testimonial-sarah.jpg" alt="Sarah Ahmed" className="h-11 w-11 rounded-full object-cover" />
-            <div>
-              <p className="text-sm font-bold text-primary-ink">Sarah Ahmed</p>
-              <p className="text-xs text-ink-muted">Traveled to Siwa &amp; Dahab</p>
+      <section className="gd-container" style={{ marginTop: 'var(--gd-space-14)' }}>
+        <div className="gd-card">
+          <div className="gd-card-body" style={{ padding: 'var(--gd-space-8)' }}>
+            <span className="gd-icon" style={{ fontSize: 36, color: 'var(--gd-primary)' }}>format_quote</span>
+            <h2 className="gd-h2 mt-2">What Our Travelers Say</h2>
+            <div className="gd-rating gd-row mt-3" style={{ gap: 2, color: 'var(--gd-gold)' }}>
+              {[1, 2, 3, 4, 5].map((star) => (
+                <span key={star} className="gd-icon" style={{ fontSize: 18, fontVariationSettings: "'FILL' 1" }}>
+                  star
+                </span>
+              ))}
+            </div>
+            <p className="mt-4 max-w-2xl" style={{ fontSize: 'var(--gd-fs-lg)', lineHeight: 1.6, color: 'var(--gd-ink-soft)' }}>
+              "Guider helped me find amazing hidden spots in Egypt that no commercial agency offered. The Siwa salt lake
+              camp was completely unforgettable!"
+            </p>
+            <div className="gd-row mt-6">
+              <img src="img/testimonial-sarah.jpg" alt="Sarah Ahmed" style={{ height: 44, width: 44, borderRadius: '50%', objectFit: 'cover' }} />
+              <div>
+                <p className="gd-h3">Sarah Ahmed</p>
+                <p className="gd-text-muted">Traveled to Siwa &amp; Dahab</p>
+              </div>
             </div>
           </div>
         </div>
