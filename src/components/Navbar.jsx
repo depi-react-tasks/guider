@@ -1,9 +1,11 @@
 import { Link, useLocation } from 'react-router-dom'
+import { FiSearch, FiHeart, FiBell } from 'react-icons/fi'
 import { navLinks } from '../data/places.js'
 import { isLoggedIn } from '../lib/api.js'
 
 // Top navigation bar, shared by every page.
-// Everything here comes from design-system.css (gd- classes).
+// Everything here comes from design-system.css (gd- classes), and the icons
+// come from react-icons.
 export default function Navbar() {
   const { pathname } = useLocation()
   // Simple client-side login flag: set on login / sign up, cleared on sign out.
@@ -34,13 +36,13 @@ export default function Navbar() {
         {/* Right side */}
         <div className="gd-nav-right">
           <button className="gd-icon-btn hidden sm:inline-flex" aria-label="Search">
-            <span className="gd-icon">search</span>
+            <FiSearch size={18} />
           </button>
           <Link to="/saved" className="gd-icon-btn hidden sm:inline-flex" aria-label="Saved">
-            <span className="gd-icon">favorite</span>
+            <FiHeart size={18} />
           </Link>
           <button className="gd-icon-btn hidden sm:inline-flex" aria-label="Notifications">
-            <span className="gd-icon">notifications</span>
+            <FiBell size={18} />
           </button>
 
           {loggedIn ? (
