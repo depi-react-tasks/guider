@@ -19,31 +19,25 @@ const columns = [
 // Footer with the newsletter box and the link columns from the design.
 export default function Footer() {
   return (
-    <footer className="mt-20 bg-[#0B4044] text-white">
-      <div className="container-page py-14">
+    <footer className="gd-footer">
+      <div className="gd-container gd-footer-inner">
         {/* Newsletter */}
         <div className="flex flex-col gap-6 border-b border-white/10 pb-10 md:flex-row md:items-center md:justify-between">
           <div>
-            <h3 className="text-2xl font-extrabold">Stay Updated</h3>
+            <h3 className="text-2xl font-extrabold text-white">Stay Updated</h3>
             <p className="mt-1 max-w-md text-sm text-white/70">
               Get secret itinerary drops, seasonal Nile discounts, and local festival invites directly.
             </p>
           </div>
-          <form className="flex w-full max-w-md items-center gap-2 rounded-full bg-white/10 p-1.5">
-            <input
-              type="email"
-              placeholder="Your email address"
-              className="w-full bg-transparent px-4 py-2 text-sm text-white placeholder:text-white/50 focus:outline-none"
-            />
-            <button className="rounded-full bg-primary-container px-5 py-2 text-sm font-bold text-primary-ink">
-              Subscribe
-            </button>
+          <form className="gd-subscribe w-full">
+            <input type="email" placeholder="Your email address" />
+            <button type="button">Subscribe</button>
           </form>
         </div>
 
-        <div className="grid gap-10 py-10 md:grid-cols-4">
+        <div className="gd-footer-grid">
           <div>
-            <img src="img/logo-lockup-white.png" alt="Guider" className="h-16 w-auto" />
+            <img src="img/logo-lockup-white.png" alt="Guider" style={{ height: 64, width: 'auto' }} />
             <p className="mt-4 text-sm leading-relaxed text-white/70">
               Discover Beyond the Known. Empowering sustainable exploration and smart itineraries across Egypt's
               iconic treasures and community gems.
@@ -52,13 +46,11 @@ export default function Footer() {
 
           {columns.map((col) => (
             <div key={col.title}>
-              <h4 className="eyebrow text-primary-container">{col.title}</h4>
-              <ul className="mt-4 space-y-2 text-sm text-white/70">
+              <h4>{col.title}</h4>
+              <ul>
                 {col.links.map((item) => (
                   <li key={item}>
-                    <Link to="/home" className="hover:text-white">
-                      {item}
-                    </Link>
+                    <Link to="/home">{item}</Link>
                   </li>
                 ))}
               </ul>
@@ -66,8 +58,8 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/50 md:flex-row md:items-center md:justify-between">
-          <span className="order-last text-white/35 md:order-none">Build {BUILD}</span>
+        <div className="gd-footer-bottom">
+          <span style={{ color: 'rgba(255,255,255,.35)' }}>Build {BUILD}</span>
           <p>© 2026 Guider. All rights reserved. Built for modern travelers in Egypt.</p>
           <p>Official Smart Tourism Partner</p>
         </div>
