@@ -106,6 +106,7 @@ Rules:
 - Never invent ticket prices, opening hours or phone numbers. Give rough money only in the budget block, as estimates.
 - If someone cannot walk far, do not put them on stairs and sand without saying so.
 - Write plainly, in short sentences, British spelling. No marketing language.
+- Keep every note under 15 words, and the summary to two sentences: the answer has a size limit and a long one gets cut off.
 
 Return this shape:
 {"title":"...","summary":"two sentences","days":[{"n":1,"title":"...","items":[{"time":"09:00","title":"...","note":"one or two sentences","kind":"sight|gem|food|move"}]}],"places":[{"name":"...","area":"...","tag":"...","why":"...","gem":true}],"budget":{"currency":"USD","total":"$1,240","perPerson":"$620","lines":[{"label":"...","amount":"$520"}],"note":"..."},"notes":["..."]}`;
@@ -127,7 +128,7 @@ async function askJson(system, payload) {
   const body = {
     systemInstruction: { parts: [{ text: system }] },
     contents: [{ role: 'user', parts: [{ text: JSON.stringify(payload) }] }],
-    generationConfig: { temperature: 0.6, maxOutputTokens: 3000, responseMimeType: 'application/json' },
+    generationConfig: { temperature: 0.6, maxOutputTokens: 8192, responseMimeType: 'application/json' },
   };
   const res = await fetch(BASE + '/v1beta/models/' + MODEL + ':generateContent', {
     method: 'POST',
@@ -141,10 +142,16 @@ async function askJson(system, payload) {
     throw error;
   }
   const data = await res.json();
-  const text = ((data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [])
-    .map((part) => part.text || '')
-    .join('');
-  return JSON.parse(text);
+  const candidate = (data.candidates && data.candidates[0]) || {};
+  const text = ((candidate.content && candidate.content.parts) || []).map((part) => part.text || '').join('');
+  try {
+    return JSON.parse(text);
+  } catch (e) {
+    // a cut-off or slightly broken answer is worth one more try, not a give-up
+    const error = new Error('bad json from model (' + (candidate.finishReason || 'unknown') + ')');
+    error.retry = true;
+    throw error;
+  }
 }
 
 function readJsonBody(req, limit, done) {
@@ -237,9 +244,16 @@ http.createServer(async (req, res) => {
       if (error) return send(res, 400, { fallback: true, reason: 'bad request' });
       if (editing && !planLooksUsable(body.plan)) return send(res, 400, { fallback: true, reason: 'not a plan' });
       try {
-        const raw = editing
-          ? await askJson(EDIT_SYSTEM, { plan: body.plan, instruction: String(body.instruction || '').slice(0, 500) })
-          : await askJson(PLAN_SYSTEM, body.answers || {});
+        const attempt = () => editing
+          ? askJson(EDIT_SYSTEM, { plan: body.plan, instruction: String(body.instruction || '').slice(0, 500) })
+          : askJson(PLAN_SYSTEM, body.answers || {});
+        let raw;
+        try {
+          raw = await attempt();
+        } catch (first) {
+          if (!first.retry) throw first;
+          raw = await attempt();
+        }
         const candidate = editing && raw && raw.plan ? raw.plan : raw;
         if (!planLooksUsable(candidate)) throw new Error('unusable plan');
         return send(res, 200, { plan: candidate, reply: (raw && raw.reply) || 'Updated.', source: 'ai' });
