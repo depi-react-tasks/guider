@@ -81,8 +81,82 @@ function cleanAnswer(text) {
 }
 
 function send(res, code, obj) {
-  res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8' });
+  res.writeHead(code, {
+    'Content-Type': 'application/json; charset=utf-8',
+    // the planner page is served from GitHub Pages, so the browser needs this
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+  });
   res.end(JSON.stringify(obj));
+}
+
+// ---------- trip planner ----------
+// The planner page posts answers here and gets a plan back. Same key, same
+// model as the chat above. It answers JSON only, and anything unusable is
+// refused so the page can build the plan with its own offline rules.
+
+const PLAN_SYSTEM = `You are the trip planner inside Guider, an Egypt tourism app.
+You are given a traveller's answers as JSON. Return one personalised plan as JSON only, no prose around it.
+
+Rules:
+- Respect every answer. The governorates they picked decide where they go. Their dates decide the number of days.
+- Use the budget level to choose hotels, restaurants and transport, and say which.
+- At least one place must be genuinely lesser known: not a headline sight, with one sentence on why it is worth the detour. Two if the trip is longer than four days.
+- Never invent ticket prices, opening hours or phone numbers. Give rough money only in the budget block, as estimates.
+- If someone cannot walk far, do not put them on stairs and sand without saying so.
+- Write plainly, in short sentences, British spelling. No marketing language.
+
+Return this shape:
+{"title":"...","summary":"two sentences","days":[{"n":1,"title":"...","items":[{"time":"09:00","title":"...","note":"one or two sentences","kind":"sight|gem|food|move"}]}],"places":[{"name":"...","area":"...","tag":"...","why":"...","gem":true}],"budget":{"currency":"USD","total":"$1,240","perPerson":"$620","lines":[{"label":"...","amount":"$520"}],"note":"..."},"notes":["..."]}`;
+
+const EDIT_SYSTEM = `You are the trip planner inside Guider. You are given an existing plan as JSON and one instruction.
+Change only what the instruction asks for and keep everything else identical. Return the whole plan in the same JSON shape, plus a "reply" field: one or two sentences telling the traveller what you changed. Never invent prices or opening hours.`;
+
+function planLooksUsable(plan) {
+  if (!plan || typeof plan !== 'object') return false;
+  if (!Array.isArray(plan.days) || !plan.days.length) return false;
+  if (!plan.days.every((day) => Array.isArray(day.items) && day.items.length)) return false;
+  if (!Array.isArray(plan.places) || !plan.places.length) return false;
+  if (!plan.budget || !plan.budget.total) return false;
+  return true;
+}
+
+// One JSON answer from the model. Throws with .status when the model refuses.
+async function askJson(system, payload) {
+  const body = {
+    systemInstruction: { parts: [{ text: system }] },
+    contents: [{ role: 'user', parts: [{ text: JSON.stringify(payload) }] }],
+    generationConfig: { temperature: 0.6, maxOutputTokens: 3000, responseMimeType: 'application/json' },
+  };
+  const res = await fetch(BASE + '/v1beta/models/' + MODEL + ':generateContent', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': KEY },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(45000),
+  });
+  if (!res.ok) {
+    const error = new Error('model ' + res.status);
+    error.status = res.status;
+    throw error;
+  }
+  const data = await res.json();
+  const text = ((data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [])
+    .map((part) => part.text || '')
+    .join('');
+  return JSON.parse(text);
+}
+
+function readJsonBody(req, limit, done) {
+  let raw = '';
+  req.on('data', (c) => { raw += c; if (raw.length > limit) req.destroy(); });
+  req.on('end', () => {
+    try {
+      done(null, JSON.parse(raw || '{}'));
+    } catch (e) {
+      done(e);
+    }
+  });
 }
 
 // ---------- static files ----------
@@ -120,6 +194,8 @@ function publicPath(url) {
 // ---------- routes ----------
 
 http.createServer(async (req, res) => {
+  if (req.method === 'OPTIONS') return send(res, 204, {});
+
   if (req.method === 'GET' && req.url === '/api/health') {
     return send(res, 200, { ok: true, ai: !!KEY, model: MODEL });
   }
@@ -149,6 +225,31 @@ http.createServer(async (req, res) => {
       }
     });
     return;
+  }
+
+  // POST /api/plan        { answers }            -> { plan, source }
+  // POST /api/plan/edit   { plan, instruction }  -> { plan, reply, source }
+  if (req.method === 'POST' && (req.url === '/api/plan' || req.url === '/api/plan/edit')) {
+    if (!KEY) return send(res, 503, { fallback: true, reason: 'no key' });
+    if (tooMany(req.socket.remoteAddress)) return send(res, 429, { fallback: true, reason: 'too many requests' });
+    const editing = req.url.endsWith('/edit');
+    return readJsonBody(req, 200000, async (error, body) => {
+      if (error) return send(res, 400, { fallback: true, reason: 'bad request' });
+      if (editing && !planLooksUsable(body.plan)) return send(res, 400, { fallback: true, reason: 'not a plan' });
+      try {
+        const raw = editing
+          ? await askJson(EDIT_SYSTEM, { plan: body.plan, instruction: String(body.instruction || '').slice(0, 500) })
+          : await askJson(PLAN_SYSTEM, body.answers || {});
+        const candidate = editing && raw && raw.plan ? raw.plan : raw;
+        if (!planLooksUsable(candidate)) throw new Error('unusable plan');
+        return send(res, 200, { plan: candidate, reply: (raw && raw.reply) || 'Updated.', source: 'ai' });
+      } catch (e) {
+        // a quota error is not retried: the page falls back and says so
+        console.log('planner error:', e.status || '', e.message);
+        const quota = e.status === 429;
+        return send(res, quota ? 429 : 502, { fallback: true, reason: quota ? 'quota' : 'ai unavailable' });
+      }
+    });
   }
 
   // static files
