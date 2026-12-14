@@ -7,6 +7,7 @@
 // Run:  node server/proxy.js      then open http://localhost:4000
 
 const http = require('http');
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const { systemPrompt, factsFor } = require('./prompt.js');
@@ -80,15 +81,77 @@ function cleanAnswer(text) {
     .trim();
 }
 
-function send(res, code, obj) {
-  res.writeHead(code, {
+// Only the pages that actually serve the app may read these answers. A
+// wildcard would let any script on any site spend the model's daily quota.
+const ALLOWED_ORIGINS = [
+  'https://depi-react-tasks.github.io',
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  'http://localhost:4173',
+  'http://127.0.0.1:4173',
+];
+
+function originAllowed(req) {
+  const origin = req.headers.origin || '';
+  return ALLOWED_ORIGINS.includes(origin);
+}
+
+function send(res, code, obj, origin) {
+  const headers = {
     'Content-Type': 'application/json; charset=utf-8',
-    // the planner page is served from GitHub Pages, so the browser needs this
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Allow-Headers': 'Content-Type, X-Planner-Token',
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-  });
+    Vary: 'Origin',
+  };
+  if (origin) headers['Access-Control-Allow-Origin'] = origin;
+  res.writeHead(code, headers);
   res.end(JSON.stringify(obj));
+}
+
+// A short-lived pass for the planner. The secret is generated when the
+// service starts and never leaves it, so nothing in the repository or the
+// published bundle can be used to mint one.
+const APP_SECRET = process.env.PLANNER_APP_SECRET || crypto.randomBytes(32).toString('hex');
+const SESSION_MINUTES = 10;
+const sessionUse = new Map(); // session id -> { plan, edit, started }
+
+function sign(payload) {
+  return crypto.createHmac('sha256', APP_SECRET).update(payload).digest('base64url');
+}
+
+function issueSession() {
+  const id = crypto.randomBytes(9).toString('base64url');
+  const expires = Date.now() + SESSION_MINUTES * 60 * 1000;
+  const payload = id + '.' + expires;
+  sessionUse.set(id, { plan: 0, edit: 0, started: Date.now() });
+  // forget old sessions so the map cannot grow forever
+  for (const [key, value] of sessionUse) {
+    if (Date.now() - value.started > SESSION_MINUTES * 60 * 1000 * 6) sessionUse.delete(key);
+  }
+  return { token: payload + '.' + sign(payload), expires };
+}
+
+function readSession(token) {
+  if (!token || typeof token !== 'string') return null;
+  const parts = token.split('.');
+  if (parts.length !== 3) return null;
+  const [id, expires, mac] = parts;
+  const expected = sign(id + '.' + expires);
+  if (mac.length !== expected.length) return null;
+  if (!crypto.timingSafeEqual(Buffer.from(mac), Buffer.from(expected))) return null;
+  if (Number(expires) < Date.now()) return null;
+  return id;
+}
+
+// one browser session may not spend the day's allowance on its own
+const SESSION_LIMIT = { plan: 6, edit: 15 };
+
+function sessionAllows(id, kind) {
+  const entry = sessionUse.get(id);
+  if (!entry) return false;
+  if (entry[kind] >= SESSION_LIMIT[kind]) return false;
+  entry[kind] += 1;
+  return true;
 }
 
 // ---------- trip planner ----------
@@ -210,15 +273,29 @@ function publicPath(url) {
 // ---------- routes ----------
 
 http.createServer(async (req, res) => {
-  if (req.method === 'OPTIONS') return send(res, 204, {});
+  const origin = originAllowed(req) ? req.headers.origin : null;
+
+  if (req.method === 'OPTIONS') {
+    if (!origin) return send(res, 403, { error: 'origin not allowed' });
+    return send(res, 204, {}, origin);
+  }
+
+  if (req.url && req.url.startsWith('/api/') && !origin) {
+    // a script on another site, or a stranger with curl
+    return send(res, 403, { fallback: true, reason: 'origin not allowed' });
+  }
 
   if (req.method === 'GET' && req.url === '/api/health') {
-    return send(res, 200, { ok: true, ai: !!KEY, model: MODEL });
+    return send(res, 200, { ok: true, ai: !!KEY, model: MODEL }, origin);
+  }
+
+  if (req.method === 'GET' && req.url === '/api/plan/session') {
+    return send(res, 200, issueSession(), origin);
   }
 
   if (req.method === 'POST' && req.url === '/api/chat') {
-    if (!KEY) return send(res, 503, { fallback: true, error: 'no key set' });
-    if (tooMany(req.socket.remoteAddress)) return send(res, 429, { fallback: true, error: 'too many requests' });
+    if (!KEY) return send(res, 503, { fallback: true, error: 'no key set' }, origin);
+    if (tooMany(req.socket.remoteAddress)) return send(res, 429, { fallback: true, error: 'too many requests' }, origin);
     let raw = '';
     req.on('data', (c) => { raw += c; if (raw.length > 20000) req.destroy(); });
     req.on('end', async () => {
@@ -229,15 +306,15 @@ http.createServer(async (req, res) => {
         const history = (input.history || []).slice(-10)
           .filter((m) => m && (m.who === 'user' || m.who === 'bot') && typeof m.text === 'string')
           .map((m) => ({ who: m.who, text: m.text.slice(0, 1000) }));
-        if (!history.length || history[history.length - 1].who !== 'user') return send(res, 400, { error: 'bad request' });
+        if (!history.length || history[history.length - 1].who !== 'user') return send(res, 400, { error: 'bad request' }, origin);
         // the model needs the first message to be from the user
         while (history.length && history[0].who !== 'user') history.shift();
         const text = await askModel(history, lang);
-        send(res, 200, { text: text });
+        send(res, 200, { text: text }, origin);
       } catch (e) {
         // any problem: tell the page to use the offline bot
         console.log('chat error:', e.message);
-        send(res, 502, { fallback: true, error: 'ai unavailable' });
+        send(res, 502, { fallback: true, error: 'ai unavailable' }, origin);
       }
     });
     return;
@@ -246,12 +323,17 @@ http.createServer(async (req, res) => {
   // POST /api/plan        { answers }            -> { plan, source }
   // POST /api/plan/edit   { plan, instruction }  -> { plan, reply, source }
   if (req.method === 'POST' && (req.url === '/api/plan' || req.url === '/api/plan/edit')) {
-    if (!KEY) return send(res, 503, { fallback: true, reason: 'no key' });
-    if (tooMany(req.socket.remoteAddress)) return send(res, 429, { fallback: true, reason: 'too many requests' });
+    if (!KEY) return send(res, 503, { fallback: true, reason: 'no key' }, origin);
+    if (tooMany(req.socket.remoteAddress)) return send(res, 429, { fallback: true, reason: 'too many requests' }, origin);
+    const session = readSession(req.headers['x-planner-token']);
+    if (!session) return send(res, 401, { fallback: true, reason: 'no session' }, origin);
     const editing = req.url.endsWith('/edit');
+    if (!sessionAllows(session, editing ? 'edit' : 'plan')) {
+      return send(res, 429, { fallback: true, reason: 'session limit' }, origin);
+    }
     return readJsonBody(req, 200000, async (error, body) => {
-      if (error) return send(res, 400, { fallback: true, reason: 'bad request' });
-      if (editing && !planLooksUsable(body.plan)) return send(res, 400, { fallback: true, reason: 'not a plan' });
+      if (error) return send(res, 400, { fallback: true, reason: 'bad request' }, origin);
+      if (editing && !planLooksUsable(body.plan)) return send(res, 400, { fallback: true, reason: 'not a plan' }, origin);
       try {
         const attempt = () => editing
           ? askJson(EDIT_SYSTEM, { plan: body.plan, instruction: String(body.instruction || '').slice(0, 500) })
@@ -265,12 +347,12 @@ http.createServer(async (req, res) => {
         }
         const candidate = editing && raw && raw.plan ? raw.plan : raw;
         if (!planLooksUsable(candidate)) throw new Error('unusable plan');
-        return send(res, 200, { plan: candidate, reply: (raw && raw.reply) || 'Updated.', source: 'ai' });
+        return send(res, 200, { plan: candidate, reply: (raw && raw.reply) || 'Updated.', source: 'ai' }, origin);
       } catch (e) {
         // a quota error is not retried: the page falls back and says so
         console.log('planner error:', e.status || '', e.message);
         const quota = e.status === 429;
-        return send(res, quota ? 429 : 502, { fallback: true, reason: quota ? 'quota' : 'ai unavailable' });
+        return send(res, quota ? 429 : 502, { fallback: true, reason: quota ? 'quota' : 'ai unavailable' }, origin);
       }
     });
   }
