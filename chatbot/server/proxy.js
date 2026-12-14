@@ -130,12 +130,19 @@ async function askJson(system, payload) {
     contents: [{ role: 'user', parts: [{ text: JSON.stringify(payload) }] }],
     generationConfig: { temperature: 0.6, maxOutputTokens: 8192, responseMimeType: 'application/json' },
   };
-  const res = await fetch(BASE + '/v1beta/models/' + MODEL + ':generateContent', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': KEY },
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(45000),
-  });
+  let res = null;
+  // a 5xx from the model is transient, so it is worth one more try; a 429 is
+  // the daily or per-minute limit, and that is not retried at all
+  for (let attempt = 1; attempt <= 2; attempt += 1) {
+    res = await fetch(BASE + '/v1beta/models/' + MODEL + ':generateContent', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': KEY },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(45000),
+    });
+    if (res.ok || res.status === 429) break;
+    if (attempt === 1) await new Promise((r) => setTimeout(r, 1200));
+  }
   if (!res.ok) {
     const error = new Error('model ' + res.status);
     error.status = res.status;
