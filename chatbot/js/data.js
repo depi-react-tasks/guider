@@ -270,8 +270,8 @@ GUIDER_DATA.faqs = [
     id: 'contact',
     keys: { en: ['problem with my booking', 'booking has a problem', 'booking problem', 'i have a problem', 'i have an issue', 'contact', 'support', 'customer service', 'call', 'phone', 'email', 'talk to someone', 'speak to', 'human', 'agent', 'reach you', 'hotline'], ar: ['عاوز اكلم', 'عاوزه اكلم', 'مشكله في الحجز', 'مشكلة في الحجز', 'مشكله في الحجز بتاعي', 'في مشكله', 'عندي مشكله', 'عندي مشكلة', 'كلمني', 'عايز اكلم', 'عايزه اكلم', 'رقم التليفون', 'رقم الدعم', 'ايميل الدعم', 'اتواصل معاكم', 'اتصل بيكم', 'ازاي اتواصل', 'ازاي أتواصل', 'خدمه العملاء', 'خدمة العملاء', 'تواصل', 'اتواصل', 'دعم', 'خدمه العملاء', 'خدمة العملاء', 'اتصال', 'رقم', 'هاتف', 'بريد', 'موظف', 'كلم', 'أكلم', 'اكلم'] },
     answer: {
-      en: 'You can reach the Guider support team through:\n- Email: support@guider.example\n- Phone / WhatsApp: +20 100 000 0000\n- Working hours: every day, 9:00 AM to 9:00 PM Cairo time\n(These contact details are samples for the demo.)\nIf you want to file a complaint, please type "complaint".',
-      ar: 'يمكنكم التواصل مع فريق دعم جايدر عبر:\n- البريد الإلكتروني: support@guider.example\n- الهاتف / واتساب: 0100 000 0000 (20+)\n- ساعات العمل: يومياً من 9 صباحاً حتى 9 مساءً بتوقيت القاهرة\n(بيانات التواصل هذه تجريبية للعرض).\nإذا رغبتم في تقديم شكوى يرجى كتابة "شكوى".',
+      en: 'The team\'s contact details are on the Contact Us page of the app, which is the only place they are kept up to date. I do not have an email address or a phone number I can give you here, and I will not guess one. If you want to file a complaint, type "complaint" and I will take it down step by step.',
+      ar: 'بيانات التواصل مع الفريق موجودة في صفحة "اتصل بنا" داخل التطبيق، وهي المكان الوحيد اللي بيتحدث فيه. معايا هنا لا بريد إلكتروني ولا رقم هاتف أقدر أديهولك، ومش هخترع واحد. لو عايز تقدم شكوى اكتب "شكوى" وأنا هسجلها معاك خطوة بخطوة.',
     },
     chips: ['complaint', 'emergency'],
   },
